@@ -1,0 +1,42 @@
+name: <42> Cursor Move
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 2
+      volume: 12
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: B4
+      length: 2
+    - note: E5
+      length: 6
+    - cmd: volume
+      envelope: 2
+      volume: 8
+    - note: B4
+      length: 2
+    - note: E5
+      length: 6
+    - cmd: end
+  psg_noise:
+    - cmd: end

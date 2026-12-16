@@ -1,0 +1,55 @@
+name: <76> Friday Magic
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x37
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: F4
+      length: 4
+    - note: G4
+    - note: A4
+    - note: B4
+    - note: C5
+    - note: D5
+    - note: E5
+    - note: F5
+      length: 10
+    - rest: true
+      length: 12
+    - cmd: end
+  fm5:
+    - cmd: transpose
+      raw: 0x20
+    - rest: true
+      length: 6
+    - cmd: instrument
+      id: 0x37
+    - cmd: volume
+      volume: 13
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: F4
+      length: 4
+    - note: G4
+    - note: A4
+    - note: B4
+    - note: C5
+    - note: D5
+    - note: E5
+    - note: F5
+      length: 10
+    - rest: true
+      length: 12
+    - cmd: end
+  fm6:
+    - cmd: end

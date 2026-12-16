@@ -1,0 +1,21 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "vs2022",
+            "displayName": "Visual Studio 2022 x64",
+            "generator": "Visual Studio 17 2022",
+            "architecture": "x64",
+            "binaryDir": "${sourceDir}/build/vs2022"
+        },
+        {
+            "name": "linux",
+            "generator": "Unix Makefiles",
+            "binaryDir": "${sourceDir}/build/linux"
+        }
+    ],
+    "buildPresets": [
+        { "name": "vs2022", "configurePreset": "vs2022", "configuration": "Release" },
+        { "name": "linux", "configurePreset": "linux" }
+    ]
+}

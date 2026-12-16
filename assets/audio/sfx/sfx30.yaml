@@ -1,0 +1,11 @@
+name: <70> Enemy Take Damage Alt
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: G#1
+      length: 87
+    - cmd: end

@@ -1,0 +1,277 @@
+name: "[05] Prayers to God"
+tempo: 168
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G#2
+      length: 25
+    - note: F2
+      length: 24
+    - rest: true
+      length: 9
+    - cmd: volume
+      volume: 11
+    - note: B3
+      length: 8
+    - note: C#4
+    - note: F4
+      length: 18
+    - note: D#4
+      length: 8
+    - note: D4
+      length: 100
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 9
+    - note: E3
+      length: 8
+    - note: F3
+    - note: G#3
+      length: 17
+    - note: G3
+      length: 7
+    - note: G#3
+      length: 51
+    - cmd: volume
+      volume: 10
+    - note: G3
+      length: 100
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: D3
+      length: 49
+    - note: D#3
+      length: 25
+    - note: B2
+      length: 26
+    - rest: true
+      length: 24
+    - cmd: instrument
+      id: 0x3f
+    - cmd: volume
+      volume: 7
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G3
+      length: 10
+    - note: C3
+      length: 3
+    - note: C3
+    - note: C3
+      length: 4
+    - note: C3
+      length: 3
+    - note: C3
+      length: 4
+    - note: C3
+    - note: G3
+      length: 8
+    - note: C2
+      length: 5
+    - note: C2
+    - note: C2
+      length: 6
+    - note: C3
+      length: 9
+    - note: G2
+      length: 6
+    - note: G2
+      length: 5
+    - note: G2
+      length: 6
+    - rest: true
+      length: 1
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: A#1
+      length: 49
+    - note: C#2
+      length: 51
+    - note: D#2
+      length: 100
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - rest: true
+      length: 100
+    - rest: true
+      length: 34
+    - cmd: instrument
+      id: 0x3f
+    - cmd: volume
+      volume: 6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A3
+      length: 2
+    - note: A3
+    - note: A3
+    - note: C4
+      length: 3
+    - note: C4
+    - note: C4
+    - note: C4
+    - note: F3
+      length: 4
+    - note: F3
+    - note: F3
+      length: 2
+    - note: A3
+    - note: A3
+    - note: A3
+    - note: C4
+    - note: C4
+      length: 3
+    - note: C4
+      length: 2
+    - note: C4
+      length: 3
+    - note: C4
+      length: 4
+    - note: A3
+      length: 2
+    - note: A3
+    - note: F3
+    - note: F3
+      length: 3
+    - note: F3
+      length: 2
+    - note: D3
+    - note: A3
+    - note: A3
+      length: 3
+    - note: A3
+      length: 4
+    - rest: true
+      length: 2
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - rest: true
+      length: 117
+    - cmd: volume
+      envelope: 2
+      volume: 10
+    - note: G5
+      length: 6
+    - note: D#5
+      length: 5
+    - note: D5
+      length: 4
+    - note: A#4
+    - note: G4
+      length: 3
+    - note: D#4
+    - note: D4
+    - note: A#3
+    - note: G3
+    - note: D#3
+    - note: D3
+    - note: A#2
+    - note: G2
+    - note: D#2
+      length: 36
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 7
+    - cmd: end
+  psg2:
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - rest: true
+      length: 120
+    - cmd: volume
+      envelope: 2
+      volume: 8
+    - note: G5
+      length: 6
+    - note: D#5
+      length: 5
+    - note: D5
+      length: 4
+    - note: A#4
+    - note: G4
+      length: 3
+    - note: D#4
+    - note: D4
+    - note: A#3
+    - note: G3
+    - note: D#3
+    - note: D3
+    - note: A#2
+    - note: G2
+    - note: D#2
+      length: 36
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 4
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

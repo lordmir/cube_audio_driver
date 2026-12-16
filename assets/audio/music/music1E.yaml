@@ -1,0 +1,1691 @@
+name: Track 1Eh
+tempo: 206
+autofade: 0
+channels:
+  fm1:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 132
+    - cmd: instrument
+      id: 0x33
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      portamento_off: true
+    - note: A3
+      length: 12
+    - cmd: set_marker_a
+    - note: D4
+      length: 24
+    - cmd: key_off
+      portamento_speed: 16
+    - note: E4
+      length: 60
+    - cmd: key_off
+      portamento_off: true
+    - note: A3
+      length: 12
+    - note: D4
+    - note: E4
+    - note: G4
+    - note: F4
+    - note: E4
+      length: 120
+    - note: D4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      portamento_speed: 30
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A4
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A4
+      length: 48
+    - rest: true
+      length: 12
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: key_off
+      portamento_off: true
+    - note: D4
+    - note: G4
+      length: 24
+    - cmd: key_off
+      portamento_speed: 16
+    - note: A4
+      length: 60
+    - cmd: key_off
+      portamento_off: true
+    - note: D4
+      length: 12
+    - note: G4
+    - note: A4
+    - cmd: key_off
+      portamento_speed: 31
+    - note: C5
+    - note: A#4
+    - cmd: key_off
+      portamento_off: true
+    - note: A4
+      length: 120
+    - note: G4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      release: 0
+      hold: true
+    - cmd: key_off
+      portamento_speed: 32
+    - note: E5
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: E5
+      length: 72
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: key_off
+      portamento_off: true
+    - cmd: begin_loop
+      count: 2
+    - note: F5
+      length: 6
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: C5
+    - rest: true
+    - note: F#4
+      length: 36
+    - note: F5
+      length: 6
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: C5
+    - rest: true
+    - note: F#4
+      length: 12
+    - note: G#5
+      length: 6
+    - rest: true
+      length: 18
+    - note: E5
+      length: 6
+    - rest: true
+    - note: A#4
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: F4
+      length: 36
+    - note: E5
+      length: 6
+    - rest: true
+    - note: A#4
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: F4
+      length: 12
+    - note: G5
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: end_loop
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 3
+      hold: false
+    - note: G3
+      length: 12
+    - note: G3
+    - note: G3
+    - note: G3
+    - note: G3
+    - note: F#3
+    - cmd: begin_loop
+      count: 2
+    - note: G3
+      length: 12
+    - note: F#3
+    - note: G3
+    - note: A#3
+      length: 24
+    - note: A#3
+    - note: F#3
+      length: 12
+    - cmd: end_loop
+    - note: G3
+      length: 12
+    - rest: true
+    - note: B3
+      length: 24
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B3
+      length: 12
+    - cmd: instrument
+      id: 0x33
+    - cmd: volume
+      volume: 11
+    - note: A3
+    - cmd: jump_to_marker_a
+  fm2:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 132
+    - cmd: instrument
+      id: 0x26
+    - cmd: volume
+      volume: 11
+    - note: A2
+      length: 12
+    - cmd: set_marker_a
+    - note: D3
+      length: 24
+    - note: E3
+      length: 60
+    - note: A2
+      length: 12
+    - note: D3
+    - note: E3
+    - note: G3
+    - note: F3
+    - note: E3
+      length: 120
+    - note: D3
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A3
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A3
+      length: 48
+    - rest: true
+      length: 12
+    - cmd: vibrato
+      id: 0x2c
+    - note: D3
+    - note: G3
+      length: 24
+    - note: A3
+      length: 60
+    - note: D3
+      length: 12
+    - note: G3
+    - note: A3
+    - note: C4
+    - note: A#3
+    - note: A3
+      length: 120
+    - note: G3
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: E4
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: E4
+      length: 72
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: instrument
+      id: 0x3c
+    - cmd: volume
+      volume: 12
+    - cmd: begin_loop
+      count: 2
+    - note: F4
+      length: 6
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: C4
+    - rest: true
+    - note: F#3
+      length: 36
+    - note: F4
+      length: 6
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: C4
+    - rest: true
+    - note: F#3
+      length: 12
+    - note: G#4
+      length: 6
+    - rest: true
+      length: 18
+    - note: E4
+      length: 6
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: F3
+      length: 36
+    - note: E4
+      length: 6
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: F3
+      length: 12
+    - note: G4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: end_loop
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 3
+      hold: false
+    - note: D3
+      length: 12
+    - note: D3
+    - note: D3
+    - note: D3
+    - note: D3
+    - note: C#3
+    - cmd: begin_loop
+      count: 2
+    - note: D3
+      length: 12
+    - note: C#3
+    - note: D3
+    - note: F3
+      length: 24
+    - note: F3
+    - note: D3
+      length: 12
+    - cmd: end_loop
+    - note: D#3
+      length: 12
+    - rest: true
+    - note: F3
+      length: 24
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F3
+      length: 12
+    - cmd: instrument
+      id: 0x26
+    - cmd: volume
+      volume: 11
+    - note: A2
+    - cmd: jump_to_marker_a
+  fm3:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 138
+    - cmd: transpose
+      raw: 0x20
+    - cmd: instrument
+      id: 0x33
+    - cmd: pan
+      left: true
+      right: false
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      portamento_off: true
+    - note: A3
+      length: 12
+    - cmd: set_marker_a
+    - note: D4
+      length: 24
+    - cmd: key_off
+      portamento_speed: 16
+    - note: E4
+      length: 60
+    - cmd: key_off
+      portamento_off: true
+    - note: A3
+      length: 12
+    - note: D4
+    - note: E4
+    - note: G4
+    - note: F4
+    - note: E4
+      length: 120
+    - note: D4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      portamento_speed: 30
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A4
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A4
+      length: 48
+    - rest: true
+      length: 12
+    - cmd: key_off
+      portamento_off: true
+    - cmd: vibrato
+      id: 0x2c
+    - note: D4
+    - note: G4
+      length: 24
+    - cmd: key_off
+      portamento_speed: 16
+    - note: A4
+      length: 60
+    - cmd: key_off
+      portamento_off: true
+    - note: D4
+      length: 12
+    - note: G4
+    - note: A4
+    - cmd: key_off
+      portamento_speed: 31
+    - note: C5
+    - note: A#4
+    - cmd: key_off
+      portamento_off: true
+    - note: A4
+      length: 120
+    - note: G4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: key_off
+      release: 0
+      hold: true
+    - cmd: key_off
+      portamento_speed: 32
+    - note: E5
+      length: 216
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: E5
+      length: 72
+    - cmd: pan
+      left: false
+      right: true
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: key_off
+      portamento_off: true
+    - cmd: set_marker_b
+    - note: F5
+      length: 6
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: C5
+    - rest: true
+    - note: F#4
+      length: 36
+    - note: F5
+      length: 6
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: C5
+    - rest: true
+    - note: F#4
+      length: 12
+    - note: G#5
+      length: 6
+    - rest: true
+      length: 18
+    - note: E5
+      length: 6
+    - rest: true
+    - note: A#4
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: F4
+      length: 36
+    - note: E5
+      length: 6
+    - rest: true
+    - note: A#4
+    - rest: true
+    - note: B4
+    - rest: true
+    - note: F4
+      length: 12
+    - note: G5
+      length: 6
+    - cmd: play_once_a
+    - rest: true
+      length: 18
+    - cmd: jump_to_marker_b
+    - cmd: play_once_b
+    - rest: true
+      length: 12
+    - cmd: transpose
+      raw: 0x0
+    - cmd: pan
+      left: true
+      right: true
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 3
+      hold: false
+    - note: G#2
+    - note: G#2
+    - note: G#2
+    - note: G#2
+    - note: G#2
+    - note: G2
+    - cmd: begin_loop
+      count: 2
+    - note: G#2
+      length: 12
+    - note: G2
+    - note: G#2
+    - note: B2
+      length: 24
+    - note: B2
+    - note: A#2
+      length: 12
+    - cmd: end_loop
+    - note: B2
+      length: 12
+    - rest: true
+    - note: C#3
+      length: 24
+    - note: C#3
+      length: 12
+    - rest: true
+      length: 6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: transpose
+      raw: 0x20
+    - cmd: pan
+      left: true
+      right: false
+    - cmd: instrument
+      id: 0x33
+    - cmd: volume
+      volume: 9
+    - note: A3
+      length: 12
+    - cmd: jump_to_marker_a
+  fm4:
+    - cmd: instrument
+      id: 0x26
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: begin_loop
+      count: 2
+    - note: D1
+      length: 12
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: C#2
+      length: 6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: D2
+      length: 3
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: A1
+      length: 5
+    - rest: true
+      length: 7
+    - note: A0
+      length: 5
+    - rest: true
+      length: 7
+    - cmd: end_loop
+    - cmd: set_marker_a
+    - cmd: begin_loop
+      count: 8
+    - note: D1
+      length: 12
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: C#2
+      length: 6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: D2
+      length: 3
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: D2
+    - rest: true
+    - note: A1
+      length: 5
+    - rest: true
+      length: 7
+    - note: A0
+      length: 5
+    - rest: true
+      length: 7
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 8
+    - note: G0
+      length: 12
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: F#1
+      length: 6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G1
+      length: 3
+    - rest: true
+    - note: G1
+    - rest: true
+    - note: G1
+    - rest: true
+    - note: G1
+    - rest: true
+    - note: G1
+    - rest: true
+    - note: D1
+      length: 5
+    - rest: true
+      length: 7
+    - note: D0
+      length: 5
+    - rest: true
+      length: 7
+    - cmd: end_loop
+    - cmd: instrument
+      id: 0x1d
+    - cmd: volume
+      volume: 12
+    - cmd: begin_loop
+      count: 2
+    - note: D2
+      length: 12
+    - rest: true
+    - note: D2
+      length: 5
+    - rest: true
+      length: 7
+    - note: G#1
+      length: 5
+    - rest: true
+      length: 7
+    - note: A1
+      length: 5
+    - rest: true
+      length: 7
+    - note: F1
+      length: 17
+    - rest: true
+      length: 7
+    - note: D2
+      length: 5
+    - rest: true
+      length: 7
+    - note: G#1
+      length: 5
+    - rest: true
+      length: 7
+    - note: A1
+      length: 5
+    - rest: true
+      length: 7
+    - note: F#1
+      length: 5
+    - rest: true
+      length: 7
+    - note: D2
+      length: 5
+    - rest: true
+      length: 7
+    - note: C#2
+      length: 12
+    - rest: true
+    - note: C#2
+      length: 5
+    - rest: true
+      length: 7
+    - note: G1
+      length: 5
+    - rest: true
+      length: 7
+    - note: G#1
+      length: 5
+    - rest: true
+      length: 7
+    - note: E1
+      length: 17
+    - rest: true
+      length: 7
+    - note: C#2
+      length: 5
+    - rest: true
+      length: 7
+    - note: G1
+      length: 5
+    - rest: true
+      length: 7
+    - note: G#1
+      length: 5
+    - rest: true
+      length: 7
+    - note: F1
+      length: 5
+    - rest: true
+      length: 7
+    - note: C#2
+      length: 5
+    - rest: true
+      length: 7
+    - cmd: end_loop
+    - cmd: instrument
+      id: 0x26
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 3
+      hold: false
+    - note: B0
+      length: 12
+    - note: B0
+    - note: B0
+    - note: B0
+    - note: B0
+    - note: A#0
+    - note: B0
+    - note: A#0
+    - note: B0
+    - note: G#0
+      length: 24
+    - note: G#0
+    - note: E0
+      length: 12
+    - note: B0
+    - note: A#0
+    - note: B0
+    - note: G#0
+      length: 24
+    - note: G#0
+    - note: D#0
+      length: 12
+    - note: E0
+    - rest: true
+    - note: A0
+      length: 24
+    - note: A0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: jump_to_marker_a
+  fm5:
+    - cmd: pan
+      left: false
+      right: true
+    - cmd: instrument
+      id: 0x3d
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: begin_loop
+      count: 6
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - note: A4
+    - note: A4
+    - cmd: end_loop
+    - cmd: set_marker_a
+    - cmd: instrument
+      id: 0x3d
+    - cmd: begin_loop
+      count: 24
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - note: A4
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - note: A4
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - note: A4
+    - note: A4
+    - cmd: end_loop
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: instrument
+      id: 0x3e
+    - cmd: volume
+      volume: 12
+    - note: A4
+      length: 12
+    - cmd: begin_loop
+      count: 2
+    - cmd: instrument
+      id: 0x3d
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: volume
+      volume: 13
+    - note: A4
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: instrument
+      id: 0x3e
+    - cmd: volume
+      volume: 12
+    - note: A4
+      length: 12
+    - cmd: instrument
+      id: 0x3d
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: instrument
+      id: 0x3e
+    - cmd: volume
+      volume: 12
+    - note: A4
+      length: 12
+    - cmd: instrument
+      id: 0x3d
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - cmd: instrument
+      id: 0x3e
+    - cmd: volume
+      volume: 12
+    - note: A4
+      length: 12
+    - cmd: end_loop
+    - cmd: instrument
+      id: 0x3d
+    - cmd: volume
+      volume: 13
+    - note: A4
+      length: 6
+    - cmd: volume
+      volume: 9
+    - note: A4
+    - note: A4
+    - note: A4
+    - cmd: instrument
+      id: 0x3e
+    - cmd: volume
+      volume: 12
+    - note: A4
+      length: 24
+    - note: A4
+    - cmd: jump_to_marker_a
+  dac:
+    - cmd: begin_loop
+      count: 15
+    - rest: true
+      length: 144
+    - cmd: end_loop
+    - rest: true
+      length: 36
+    - sample: 1
+      length: 12
+    - cmd: begin_loop
+      count: 7
+    - sample: 1
+      length: 60
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 1
+      length: 60
+    - cmd: end_loop
+    - sample: 1
+      length: 60
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 1
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - cmd: begin_loop
+      count: 2
+    - sample: 1
+      length: 12
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - cmd: pan
+      left: true
+      right: false
+    - sample: 3
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 4
+      length: 6
+    - sample: 4
+    - cmd: pan
+      left: false
+      right: true
+    - sample: 5
+      length: 12
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 2
+    - sample: 1
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 2
+    - cmd: pan
+      left: true
+      right: false
+    - sample: 3
+      length: 4
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 4
+    - cmd: pan
+      left: false
+      right: true
+    - sample: 5
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 2
+      length: 12
+    - sample: 2
+    - cmd: end_loop
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 2
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 1
+      length: 12
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 2
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+    - cmd: set_marker_a
+    - cmd: begin_loop
+      count: 7
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 1
+      length: 24
+    - sample: 2
+      length: 36
+    - cmd: end_loop
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 1
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - cmd: begin_loop
+      count: 2
+    - sample: 1
+      length: 12
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - cmd: pan
+      left: true
+      right: false
+    - sample: 3
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 4
+      length: 6
+    - sample: 4
+    - cmd: pan
+      left: false
+      right: true
+    - sample: 5
+      length: 12
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 2
+    - sample: 1
+    - sample: 1
+      length: 36
+    - sample: 2
+      length: 24
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 2
+    - cmd: pan
+      left: true
+      right: false
+    - sample: 3
+      length: 4
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 4
+    - cmd: pan
+      left: false
+      right: true
+    - sample: 5
+    - cmd: pan
+      left: true
+      right: true
+    - sample: 2
+      length: 12
+    - sample: 2
+    - cmd: end_loop
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 1
+      length: 12
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 2
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 1
+      length: 12
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 12
+    - sample: 2
+    - sample: 1
+      length: 6
+    - sample: 1
+    - sample: 2
+      length: 24
+    - sample: 2
+      length: 12
+    - sample: 1
+    - cmd: jump_to_marker_a
+  psg1:
+    - cmd: volume
+      envelope: 7
+      volume: 11
+    - cmd: key_off
+      release: 3
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: begin_loop
+      count: 8
+    - note: A3
+      length: 6
+    - note: A3
+    - note: F3
+    - cmd: end_loop
+    - cmd: set_marker_a
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: B3
+      length: 6
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: B3
+      length: 6
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: B3
+      length: 6
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: B3
+      length: 6
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: D4
+      length: 6
+    - note: D4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: E4
+      length: 6
+    - note: E4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F4
+      length: 6
+    - note: F4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: E4
+      length: 6
+    - note: E4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: D4
+      length: 6
+    - note: D4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: E4
+      length: 6
+    - note: E4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F4
+      length: 6
+    - note: F4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: E4
+      length: 6
+    - note: E4
+    - note: A#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: F#3
+    - note: C4
+    - note: C4
+    - note: F#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G#3
+      length: 6
+    - note: G#3
+    - note: F3
+    - note: B3
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: F#3
+    - note: C4
+    - note: C4
+    - note: F#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G#3
+      length: 6
+    - note: G#3
+    - note: F3
+    - note: B3
+    - note: B3
+    - note: F3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 5
+    - note: D4
+      length: 6
+    - note: G#3
+    - cmd: end_loop
+    - note: C#4
+      length: 6
+    - note: G3
+    - cmd: begin_loop
+      count: 2
+    - note: D4
+      length: 6
+    - note: G#3
+    - note: C#4
+    - note: G3
+    - note: D4
+    - note: G#3
+    - note: D4
+    - note: G#3
+    - note: D4
+    - note: G#3
+    - note: D4
+    - note: G#3
+    - note: D4
+    - note: G#3
+    - note: D4
+    - note: A#3
+    - cmd: end_loop
+    - note: D#4
+      length: 6
+    - note: B3
+    - note: B3
+    - note: G3
+    - note: F3
+    - note: A3
+    - note: C#4
+    - note: F4
+    - note: C#4
+    - note: F4
+    - note: A4
+    - note: C#5
+    - cmd: jump_to_marker_a
+  psg2:
+    - cmd: volume
+      envelope: 7
+      volume: 11
+    - cmd: key_off
+      release: 3
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: begin_loop
+      count: 8
+    - note: F3
+      length: 6
+    - note: F3
+    - note: D3
+    - cmd: end_loop
+    - cmd: set_marker_a
+    - cmd: begin_loop
+      count: 4
+    - note: F3
+      length: 6
+    - note: F3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G3
+      length: 6
+    - note: G3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G3
+      length: 6
+    - note: G3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F3
+      length: 6
+    - note: F3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G3
+      length: 6
+    - note: G3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A3
+      length: 6
+    - note: A3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: G3
+      length: 6
+    - note: G3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A#3
+      length: 6
+    - note: A#3
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: D4
+      length: 6
+    - note: D4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: A#3
+      length: 6
+    - note: A#3
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: D4
+      length: 6
+    - note: D4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: C4
+      length: 6
+    - note: C4
+    - note: G3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F#3
+      length: 6
+    - note: F#3
+    - note: D3
+    - note: A3
+    - note: A3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F3
+      length: 6
+    - note: F3
+    - note: C#3
+    - note: G#3
+    - note: G#3
+    - note: C#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F#3
+      length: 6
+    - note: F#3
+    - note: D3
+    - note: A3
+    - note: A3
+    - note: D3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 4
+    - note: F3
+      length: 6
+    - note: F3
+    - note: C#3
+    - note: G#3
+    - note: G#3
+    - note: C#3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 5
+    - note: B3
+      length: 6
+    - note: F3
+    - cmd: end_loop
+    - note: A#3
+      length: 6
+    - note: E3
+    - cmd: begin_loop
+      count: 2
+    - note: B3
+      length: 6
+    - note: F3
+    - note: A#3
+    - note: E3
+    - note: B3
+    - note: F3
+    - note: B3
+    - note: F3
+    - note: B3
+    - note: F3
+    - note: B3
+    - note: F3
+    - note: B3
+    - note: F3
+    - note: A#3
+    - note: F#3
+    - cmd: end_loop
+    - note: B3
+      length: 6
+    - note: G3
+    - note: G3
+    - note: D#3
+    - note: C#3
+    - note: F3
+    - note: A3
+    - note: C#4
+    - note: A3
+    - note: C#4
+    - note: F4
+    - note: A4
+    - cmd: jump_to_marker_a
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

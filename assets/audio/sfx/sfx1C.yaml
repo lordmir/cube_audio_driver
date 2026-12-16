@@ -1,0 +1,53 @@
+name: <5C> HP Absorb
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 7
+      volume: 13
+    - cmd: key_off
+      release: 6
+      hold: false
+    - cmd: vibrato
+      id: 0x80
+    - note: G3
+      length: 9
+    - cmd: vibrato
+      id: 0xb0
+    - cmd: volume
+      envelope: 2
+      volume: 13
+    - cmd: key_off
+      release: 2
+      hold: false
+    - note: F#3
+      length: 8
+    - cmd: volume
+      envelope: 7
+      volume: 13
+    - cmd: vibrato
+      id: 0x80
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B3
+      length: 4
+    - cmd: end
+  psg_noise:
+    - cmd: end

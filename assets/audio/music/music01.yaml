@@ -1,0 +1,552 @@
+name: "[01] Premonition of Trouble"
+tempo: 186
+autofade: 0
+channels:
+  fm1:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - rest: true
+      length: 48
+    - cmd: instrument
+      id: 0x31
+    - cmd: volume
+      volume: 11
+    - note: B3
+    - note: G4
+    - note: G#4
+      length: 72
+    - note: B3
+      length: 24
+    - note: G4
+    - note: G#4
+    - note: A#4
+    - note: B4
+    - note: G4
+    - note: G#4
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: E4
+      length: 192
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: E4
+      length: 96
+    - cmd: vibrato
+      id: 0x2c
+    - note: G#3
+    - rest: true
+      length: 24
+    - note: D#3
+    - note: G3
+    - note: G#3
+      length: 48
+    - note: G3
+      length: 24
+    - note: D3
+    - note: D#3
+    - note: G3
+    - note: G#3
+      length: 48
+    - note: G3
+      length: 24
+    - rest: true
+    - note: B2
+    - note: C#3
+    - note: D3
+      length: 48
+    - note: F3
+      length: 24
+    - note: A#2
+    - note: B2
+    - note: C#3
+    - note: D3
+      length: 48
+    - note: F3
+      length: 24
+    - note: G4
+    - note: F#4
+    - note: G4
+    - note: F#4
+    - note: G4
+      length: 48
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: G#4
+      length: 144
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G#4
+      length: 216
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: volume
+      volume: 12
+    - note: G#4
+      length: 24
+    - note: A#4
+    - note: B4
+    - note: G4
+    - note: G#4
+    - cmd: volume
+      volume: 11
+    - note: E4
+      length: 240
+    - cmd: volume
+      volume: 12
+    - note: F4
+      length: 24
+    - note: C#4
+    - note: B3
+    - note: A#3
+    - note: G#3
+    - note: F#3
+    - cmd: jump_to_marker_a
+  fm2:
+    - cmd: instrument
+      id: 0x31
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - rest: true
+      length: 24
+    - cmd: volume
+      volume: 11
+    - note: F3
+    - note: G3
+    - note: G#3
+    - note: E3
+      length: 72
+    - note: F3
+      length: 24
+    - note: D3
+      length: 48
+    - note: E3
+      length: 24
+    - note: F3
+    - note: G3
+    - note: G#3
+    - note: A#3
+    - note: B3
+    - note: C#4
+    - note: G3
+    - note: G#3
+    - note: D3
+      length: 72
+    - note: C#4
+      length: 24
+    - note: G3
+    - note: G#3
+    - note: D3
+    - note: C#4
+      length: 72
+    - note: D#4
+      length: 24
+    - note: E4
+    - note: F#4
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: G4
+      length: 144
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G4
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: F4
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F4
+    - rest: true
+      length: 48
+    - cmd: begin_loop
+      count: 10
+    - rest: true
+      length: 96
+    - cmd: end_loop
+    - cmd: jump_to_marker_a
+  fm3:
+    - cmd: instrument
+      id: 0x24
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - note: A#1
+      length: 192
+    - note: A#1
+    - note: A#1
+      length: 96
+    - note: E1
+    - note: A#1
+    - note: E1
+    - cmd: volume
+      volume: 10
+    - note: G#1
+      length: 144
+    - note: G#1
+    - note: C#2
+    - cmd: volume
+      volume: 9
+    - note: C#2
+    - rest: true
+    - rest: true
+    - cmd: volume
+      volume: 12
+    - note: E1
+      length: 48
+    - cmd: volume
+      volume: 11
+    - note: E2
+    - note: F2
+    - rest: true
+      length: 24
+    - cmd: volume
+      volume: 12
+    - note: E1
+    - cmd: volume
+      volume: 11
+    - note: E2
+    - note: F2
+    - note: G2
+    - note: G#2
+    - note: E2
+    - note: F2
+    - note: C#3
+      length: 96
+    - note: B2
+    - note: A#2
+      length: 192
+    - cmd: jump_to_marker_a
+  fm4:
+    - cmd: pan
+      left: false
+      right: true
+    - cmd: instrument
+      id: 0x3b
+    - cmd: transpose
+      raw: 0x84
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - note: D5
+      length: 96
+    - note: D5
+    - note: D5
+    - note: D5
+    - note: C#5
+    - note: C#5
+    - note: C#5
+    - note: C#5
+    - note: G4
+      length: 48
+    - note: D4
+    - note: D5
+    - note: G4
+    - note: D4
+    - note: D5
+    - note: F4
+    - note: B3
+    - note: B4
+    - note: F4
+    - note: B3
+    - note: B4
+    - note: C4
+      length: 24
+    - note: C#4
+    - note: C4
+    - note: C#4
+    - note: C4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: B3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: F4
+    - note: G4
+    - note: G#4
+    - note: A#4
+    - note: B4
+      length: 96
+    - note: C#5
+    - cmd: jump_to_marker_a
+  fm5:
+    - cmd: pan
+      left: true
+      right: false
+    - cmd: transpose
+      raw: 0x84
+    - cmd: instrument
+      id: 0x3b
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - note: B4
+      length: 96
+    - note: B4
+    - note: B4
+    - note: B4
+    - note: A#4
+    - note: A#4
+    - note: A#4
+    - note: A#4
+    - note: D#4
+      length: 48
+    - note: A#3
+    - note: A#4
+    - note: D#4
+    - note: A#3
+    - note: A#4
+    - note: C#4
+    - note: G3
+    - note: G4
+    - note: C#4
+    - note: G3
+    - note: G4
+    - note: G#3
+      length: 24
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: G3
+    - note: A#3
+    - note: B3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: F4
+    - note: G4
+    - note: G#4
+      length: 96
+    - note: A#4
+    - cmd: jump_to_marker_a
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: volume
+      envelope: 2
+      volume: 8
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: set_marker_a
+    - note: D5
+      length: 96
+    - note: D5
+    - note: D5
+    - note: D5
+    - note: C#5
+    - note: C#5
+    - note: C#5
+    - note: C#5
+    - note: G4
+      length: 48
+    - note: D4
+    - note: D5
+    - note: G4
+    - note: D4
+    - note: D5
+    - note: F4
+    - note: B3
+    - note: B4
+    - note: F4
+    - note: B3
+    - note: B4
+    - note: C4
+      length: 24
+    - note: C#4
+    - note: C4
+    - note: C#4
+    - note: C4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: D4
+    - note: C#4
+    - note: B3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: F4
+    - note: G4
+    - note: G#4
+    - note: A#4
+    - note: B4
+      length: 96
+    - note: C#5
+    - cmd: jump_to_marker_a
+  psg2:
+    - cmd: volume
+      envelope: 2
+      volume: 8
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: set_marker_a
+    - note: B4
+      length: 96
+    - note: B4
+    - note: B4
+    - note: B4
+    - note: A#4
+    - note: A#4
+    - note: A#4
+    - note: A#4
+    - note: D#4
+      length: 48
+    - note: A#3
+    - note: A#4
+    - note: D#4
+    - note: A#3
+    - note: A#4
+    - note: C#4
+    - note: G3
+    - note: G4
+    - note: C#4
+    - note: G3
+    - note: G4
+    - note: G#3
+      length: 24
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: G3
+    - note: A#3
+    - note: B3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: F4
+    - note: G4
+    - note: G#4
+      length: 96
+    - note: A#4
+    - cmd: jump_to_marker_a
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

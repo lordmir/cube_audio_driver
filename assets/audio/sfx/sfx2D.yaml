@@ -1,0 +1,26 @@
+name: <6D> Explosion
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x46
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: begin_loop
+      count: 13
+    - note: C0
+      length: 2
+    - note: C0
+    - rest: true
+      length: 3
+    - cmd: end_loop
+    - cmd: end
+  fm6:
+    - cmd: end

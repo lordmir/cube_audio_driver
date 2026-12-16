@@ -1,0 +1,11 @@
+name: <66> Enemy Die
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: F1
+      length: 40
+    - cmd: end

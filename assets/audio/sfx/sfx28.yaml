@@ -1,0 +1,22 @@
+name: <68> Open Menu
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - rest: true
+      length: 1
+    - cmd: instrument
+      id: 0x25
+    - cmd: volume
+      volume: 15
+    - cmd: vibrato
+      id: 0x0
+    - cmd: key_off
+      release: 0
+      hold: false
+    - note: D4
+      length: 48
+    - cmd: end
+  fm6:
+    - cmd: end

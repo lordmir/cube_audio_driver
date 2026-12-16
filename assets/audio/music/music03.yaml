@@ -1,0 +1,354 @@
+name: "[03] Bustling Street"
+tempo: 180
+autofade: 0
+channels:
+  fm1:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 11
+    - note: F3
+      length: 4
+    - note: A#3
+    - note: C4
+    - note: F4
+    - note: A#4
+    - note: C5
+    - note: F5
+      length: 6
+    - rest: true
+    - cmd: volume
+      volume: 10
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: F4
+      length: 12
+    - note: F4
+      length: 6
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - cmd: end_loop
+    - note: F4
+      length: 48
+    - note: F#4
+      length: 24
+    - note: G#4
+    - note: A#4
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 4
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 9
+    - note: F3
+    - note: A#3
+    - note: C4
+    - note: F4
+    - note: A#4
+    - note: C5
+      length: 6
+    - rest: true
+    - cmd: volume
+      volume: 9
+    - note: C4
+    - rest: true
+    - note: C4
+    - rest: true
+    - note: C4
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: C4
+      length: 12
+    - note: C4
+      length: 6
+    - rest: true
+    - note: C4
+    - rest: true
+    - note: C4
+    - rest: true
+    - cmd: end_loop
+    - note: C#4
+      length: 48
+    - note: D#4
+      length: 24
+    - note: D#4
+    - note: D4
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 24
+    - rest: true
+      length: 12
+    - cmd: instrument
+      id: 0x3
+    - cmd: volume
+      volume: 12
+    - note: F2
+      length: 6
+    - rest: true
+    - note: A#2
+    - rest: true
+    - note: C3
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: D#3
+      length: 12
+    - note: D3
+      length: 4
+    - note: C3
+    - note: A#2
+    - note: C3
+      length: 6
+    - rest: true
+    - note: F3
+    - rest: true
+    - cmd: end_loop
+    - note: G#3
+      length: 48
+    - note: F#3
+      length: 24
+    - note: G#3
+    - note: A#3
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm4:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 24
+    - cmd: instrument
+      id: 0x35
+    - cmd: volume
+      volume: 13
+    - note: F1
+      length: 144
+    - note: F#1
+      length: 48
+    - note: B1
+      length: 24
+    - note: E1
+    - note: A#0
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - rest: true
+      length: 24
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 9
+    - note: A#4
+      length: 6
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: A#3
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: A#3
+      length: 12
+    - note: A#3
+      length: 6
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: A#3
+    - rest: true
+    - cmd: end_loop
+    - note: A#3
+      length: 48
+    - note: A#3
+      length: 24
+    - note: B3
+    - note: A#3
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  dac:
+    - rest: true
+      length: 24
+    - sample: 6
+      length: 12
+    - sample: 10
+    - sample: 10
+    - sample: 10
+    - cmd: begin_loop
+      count: 2
+    - sample: 10
+      length: 3
+    - sample: 11
+      length: 2
+    - sample: 11
+    - sample: 12
+    - sample: 12
+      length: 3
+    - sample: 10
+      length: 4
+    - sample: 11
+    - sample: 11
+    - sample: 10
+      length: 12
+    - sample: 11
+    - cmd: end_loop
+    - sample: 6
+      length: 12
+    - sample: 10
+      length: 4
+    - sample: 11
+    - sample: 11
+    - sample: 10
+      length: 24
+    - cmd: begin_loop
+      count: 2
+    - sample: 1
+      length: 11
+    - sample: 11
+      length: 1
+    - sample: 10
+      length: 12
+    - cmd: end_loop
+    - sample: 10
+      length: 4
+    - sample: 11
+      length: 3
+    - sample: 11
+      length: 2
+    - sample: 11
+    - sample: 11
+    - cmd: begin_loop
+      count: 7
+    - sample: 12
+      length: 2
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 9
+    - sample: 11
+      length: 2
+    - cmd: end_loop
+    - sample: 11
+      length: 3
+    - sample: 10
+      length: 6
+    - cmd: end
+  psg1:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: volume
+      envelope: 0
+      volume: 12
+    - note: F3
+      length: 4
+    - note: A#3
+    - note: C4
+    - note: F4
+    - note: A#4
+    - note: C5
+    - note: F5
+      length: 6
+    - rest: true
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 132
+    - cmd: volume
+      envelope: 0
+      volume: 12
+    - note: A#2
+      length: 4
+    - note: C#3
+    - note: F3
+    - note: F#3
+    - note: A#3
+    - note: C#4
+    - note: F4
+    - note: C#4
+    - note: A#3
+    - note: F#3
+    - note: F3
+    - note: C#3
+    - note: D#3
+    - note: F#3
+    - note: A#3
+    - note: B3
+    - note: D#4
+    - note: F#4
+    - note: E3
+    - note: G#3
+    - note: B3
+    - note: D#4
+    - note: E4
+    - note: G#4
+    - note: A#2
+    - note: D3
+    - note: F3
+    - note: A#3
+    - note: D4
+    - note: F4
+    - note: A#4
+      length: 30
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 6
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

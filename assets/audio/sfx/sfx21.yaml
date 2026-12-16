@@ -1,0 +1,11 @@
+name: <61> Player Take Damage
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: C1
+      length: 12
+    - cmd: end

@@ -1,0 +1,170 @@
+name: "[04] Torchlight"
+tempo: 178
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G3
+      length: 5
+    - rest: true
+      length: 3
+    - note: F3
+      length: 5
+    - rest: true
+      length: 3
+    - note: G3
+      length: 5
+    - rest: true
+      length: 3
+    - note: G#3
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: C3
+      length: 5
+    - rest: true
+      length: 3
+    - note: A#2
+      length: 5
+    - rest: true
+      length: 3
+    - note: C3
+      length: 5
+    - rest: true
+      length: 3
+    - note: C#3
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: A#2
+      length: 5
+    - rest: true
+      length: 3
+    - note: G#2
+      length: 5
+    - rest: true
+      length: 3
+    - note: A#2
+      length: 5
+    - rest: true
+      length: 3
+    - note: F2
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G#1
+      length: 8
+    - note: F#1
+    - note: F1
+    - note: D#1
+      length: 54
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: transpose
+      raw: 0x20
+    - rest: true
+      length: 3
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G3
+      length: 5
+    - rest: true
+      length: 3
+    - note: F3
+      length: 5
+    - rest: true
+      length: 3
+    - note: G3
+      length: 5
+    - rest: true
+      length: 3
+    - note: G#3
+      length: 54
+    - rest: true
+      length: 3
+    - cmd: end
+  dac:
+    - sample: 10
+      length: 8
+    - sample: 10
+    - sample: 10
+    - sample: 11
+      length: 4
+    - sample: 11
+      length: 3
+    - sample: 11
+      length: 2
+    - sample: 11
+    - sample: 11
+    - sample: 11
+    - cmd: begin_loop
+      count: 13
+    - sample: 12
+      length: 2
+    - cmd: end_loop
+    - sample: 11
+      length: 2
+    - sample: 11
+    - sample: 11
+      length: 3
+    - sample: 10
+      length: 6
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

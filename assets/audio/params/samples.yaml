@@ -1,0 +1,121 @@
+samples:
+  - id: 1
+    delay: 1
+    bank: 0x0
+    length: 2386
+    start_addr: 0x0
+  - id: 2
+    delay: 1
+    bank: 0x0
+    length: 4214
+    start_addr: 0x952
+  - id: 3
+    delay: 1
+    bank: 0x0
+    length: 4271
+    start_addr: 0x19c8
+  - id: 4
+    delay: 5
+    bank: 0x0
+    length: 4271
+    start_addr: 0x19c8
+  - id: 5
+    delay: 9
+    bank: 0x0
+    length: 4271
+    start_addr: 0x19c8
+  - id: 6
+    delay: 3
+    bank: 0x0
+    length: 6400
+    start_addr: 0x2a77
+  - id: 7
+    delay: 9
+    bank: 0x0
+    length: 4214
+    start_addr: 0x952
+  - id: 8
+    delay: 20
+    bank: 0x0
+    length: 2386
+    start_addr: 0x0
+  - id: 9
+    delay: 20
+    bank: 0x0
+    length: 4271
+    start_addr: 0x19c8
+  - id: 10
+    delay: 1
+    bank: 0x0
+    length: 4325
+    start_addr: 0x4377
+  - id: 11
+    delay: 1
+    bank: 0x0
+    length: 4325
+    start_addr: 0x545c
+  - id: 12
+    delay: 1
+    bank: 0x1
+    length: 2894
+    start_addr: 0x0
+  - id: 13
+    delay: 1
+    bank: 0x1
+    length: 3050
+    start_addr: 0x19e2
+  - id: 14
+    delay: 5
+    bank: 0x0
+    length: 2707
+    start_addr: 0x6541
+  - id: 15
+    delay: 1
+    bank: 0x0
+    length: 2707
+    start_addr: 0x6541
+  - id: 16
+    delay: 5
+    bank: 0x1
+    length: 3050
+    start_addr: 0x19e2
+  - id: 17
+    delay: 1
+    bank: 0x1
+    length: 12754
+    start_addr: 0x25cc
+  - id: 18
+    delay: 9
+    bank: 0x0
+    length: 4089
+    start_addr: 0x6fd4
+  - id: 19
+    delay: 9
+    bank: 0x1
+    length: 3732
+    start_addr: 0xb4e
+  - id: 20
+    delay: 20
+    bank: 0x0
+    length: 4089
+    start_addr: 0x6fd4
+  - id: 21
+    delay: 20
+    bank: 0x1
+    length: 3732
+    start_addr: 0xb4e
+  - id: 22
+    delay: 10
+    bank: 0x1
+    length: 8510
+    start_addr: 0x579e
+  - id: 23
+    delay: 20
+    bank: 0x1
+    length: 8510
+    start_addr: 0x579e
+  - id: 24
+    delay: 1
+    bank: 0x1
+    length: 1807
+    start_addr: 0x78dc

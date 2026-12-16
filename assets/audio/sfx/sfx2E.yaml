@@ -1,0 +1,25 @@
+name: <6E> Thud
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x4c
+    - cmd: volume
+      volume: 14
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0xf0
+    - note: E0
+      length: 2
+    - rest: true
+    - note: A0
+    - note: D#1
+    - rest: true
+      length: 6
+    - cmd: end
+  fm6:
+    - cmd: end

@@ -1,0 +1,37 @@
+name: <59> Rumble
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x43
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 2
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: begin_loop
+      count: 17
+    - note: D#0
+      length: 7
+    - cmd: end_loop
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x43
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 2
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: begin_loop
+      count: 15
+    - note: E0
+      length: 8
+    - cmd: end_loop
+    - cmd: end
+  fm6:
+    - cmd: end

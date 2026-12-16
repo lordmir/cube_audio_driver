@@ -1,0 +1,11 @@
+name: <72> Fireball 2
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: A#1
+      length: 85
+    - cmd: end

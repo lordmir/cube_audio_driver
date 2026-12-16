@@ -1,0 +1,32 @@
+name: <44> Error Buzz
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x41
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: begin_loop
+      count: 3
+    - note: D0
+      length: 1
+    - rest: true
+    - cmd: end_loop
+    - rest: true
+      length: 4
+    - cmd: begin_loop
+      count: 11
+    - note: D0
+      length: 1
+    - rest: true
+    - cmd: end_loop
+    - cmd: end
+  fm6:
+    - cmd: end

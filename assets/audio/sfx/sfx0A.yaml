@@ -1,0 +1,33 @@
+name: <4A> Speaker Pitch 3
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 0
+      volume: 15
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0xd1
+    - note: G2
+      length: 4
+    - cmd: end
+  psg_noise:
+    - cmd: end

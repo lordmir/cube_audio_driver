@@ -1,0 +1,1190 @@
+name: Track 25h
+tempo: 171
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0x5
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - note: G3
+      length: 6
+    - rest: true
+    - note: C4
+      length: 36
+    - note: B3
+      length: 6
+    - note: A3
+    - note: B3
+    - note: C4
+    - note: D4
+    - rest: true
+    - note: G3
+      length: 48
+    - rest: true
+      length: 18
+    - note: G4
+      length: 6
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: D4
+      length: 18
+    - note: C4
+      length: 6
+    - note: B3
+      length: 3
+    - note: C4
+    - note: B3
+    - note: A3
+    - note: B3
+      length: 6
+    - note: D4
+    - note: A4
+      length: 24
+    - note: G4
+    - rest: true
+      length: 18
+    - note: E4
+      length: 6
+    - note: G4
+      length: 12
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: F4
+    - note: G4
+    - note: F4
+    - note: E4
+    - note: D4
+    - rest: true
+    - note: F4
+      length: 12
+    - note: E4
+      length: 18
+    - note: D#4
+      length: 6
+    - note: E4
+    - note: G#4
+    - note: A4
+    - note: B4
+    - note: C5
+    - rest: true
+    - note: C4
+    - note: B3
+    - note: C4
+    - note: F4
+    - note: A3
+      length: 48
+    - note: B3
+      length: 6
+    - note: A#3
+    - note: B3
+    - note: D4
+    - note: G#3
+      length: 24
+    - rest: true
+      length: 12
+    - note: E3
+      length: 6
+    - rest: true
+    - note: A3
+      length: 36
+    - note: G#3
+      length: 6
+    - note: A3
+    - note: B3
+    - rest: true
+    - note: E3
+    - rest: true
+    - note: E4
+      length: 36
+    - note: D4
+      length: 6
+    - note: E4
+    - note: F4
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: C4
+    - note: B3
+    - note: C4
+    - note: E4
+    - note: A4
+      length: 18
+    - note: G4
+      length: 6
+    - note: F4
+      length: 18
+    - note: D4
+      length: 6
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: D4
+    - note: G4
+      length: 18
+    - note: F4
+      length: 6
+    - note: E4
+      length: 18
+    - note: C4
+      length: 6
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: C4
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: D4
+    - note: E4
+    - note: F4
+    - rest: true
+    - note: E4
+      length: 72
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: C#3
+      length: 12
+    - note: C#3
+    - note: C#3
+    - note: D3
+    - note: E3
+    - note: D3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: C#3
+      length: 6
+    - note: A4
+    - note: G#4
+    - note: A4
+    - note: D#4
+    - note: E4
+    - note: C4
+    - note: C#4
+    - note: G#3
+    - note: A3
+    - note: D#3
+    - note: E3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: F#3
+      length: 12
+    - note: F#3
+    - note: F#3
+    - note: G3
+    - note: A3
+    - note: G3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F#3
+      length: 6
+    - note: D5
+    - note: C#5
+    - note: D5
+    - note: G#4
+    - note: A4
+    - note: F4
+    - note: F#4
+    - note: C#4
+    - note: D4
+      length: 12
+    - note: C4
+      length: 6
+    - note: B3
+    - rest: true
+    - note: G4
+      length: 24
+    - note: G4
+      length: 6
+    - note: F#4
+    - note: E4
+    - note: F#4
+    - note: G4
+    - rest: true
+    - note: B3
+      length: 24
+    - note: A3
+      length: 3
+    - note: B3
+    - note: A3
+      length: 30
+    - note: G3
+      length: 6
+    - note: F#3
+    - note: G3
+      length: 48
+    - rest: true
+      length: 12
+    - cmd: jump_to_marker_a
+  fm2:
+    - rest: true
+      length: 132
+    - cmd: instrument
+      id: 0x5
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - rest: true
+      length: 6
+    - note: C#3
+    - note: D3
+    - note: E3
+    - rest: true
+    - note: D3
+    - note: A3
+    - note: D3
+    - rest: true
+    - note: D3
+    - note: A3
+    - note: D3
+    - note: G3
+      length: 24
+    - note: A#3
+      length: 6
+    - rest: true
+    - note: A#2
+    - note: C3
+    - note: D3
+    - note: E3
+    - note: F3
+    - note: F#3
+    - note: G3
+      length: 24
+    - note: C3
+      length: 6
+    - rest: true
+    - note: C3
+    - note: D3
+    - note: C3
+      length: 3
+    - note: D3
+    - note: C3
+      length: 24
+    - rest: true
+      length: 6
+    - note: C3
+    - rest: true
+    - note: C3
+    - rest: true
+    - note: C3
+    - note: D3
+    - note: C3
+      length: 3
+    - note: D3
+    - note: C3
+      length: 24
+    - rest: true
+      length: 6
+    - note: E3
+    - rest: true
+    - note: F3
+      length: 30
+    - rest: true
+      length: 6
+    - note: F3
+    - note: E3
+    - note: D3
+    - note: C3
+    - note: B2
+    - note: A2
+    - note: G#2
+      length: 24
+    - note: B2
+      length: 12
+    - note: D3
+      length: 6
+    - note: C3
+    - note: B2
+      length: 12
+    - rest: true
+    - rest: true
+      length: 36
+    - note: A2
+      length: 24
+    - note: G#2
+      length: 12
+    - note: A2
+      length: 24
+    - rest: true
+      length: 12
+    - note: E3
+    - note: D3
+    - note: F3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: E3
+    - note: A2
+    - note: E3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: G2
+    - note: D3
+    - note: G2
+    - note: C3
+    - note: G2
+    - note: C3
+    - note: F2
+    - note: C3
+    - note: F2
+    - note: A2
+    - note: D3
+    - rest: true
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G#3
+      length: 6
+    - note: F#3
+    - note: G#3
+      length: 30
+    - note: F#3
+      length: 6
+    - note: E3
+    - note: D3
+    - cmd: key_off
+      release: 2
+      hold: false
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+      length: 7
+    - rest: true
+      length: 5
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: E4
+      length: 12
+    - note: C#4
+    - note: A3
+    - note: E3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: C#3
+    - cmd: key_off
+      release: 2
+      hold: false
+    - note: D3
+      length: 6
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+      length: 7
+    - rest: true
+      length: 5
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: A4
+      length: 12
+    - note: F#4
+    - note: D4
+    - note: A3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F#3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: G3
+      length: 24
+    - note: G3
+    - note: G3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G3
+      length: 30
+    - rest: true
+      length: 6
+    - note: D3
+    - rest: true
+    - note: C3
+      length: 24
+    - note: C3
+      length: 6
+    - rest: true
+    - note: A2
+    - rest: true
+    - note: B2
+      length: 3
+    - note: C3
+    - note: B2
+      length: 24
+    - rest: true
+      length: 18
+    - rest: true
+      length: 12
+    - cmd: volume
+      volume: 11
+    - note: E3
+      length: 6
+    - note: F3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: G3
+      length: 12
+    - note: C3
+    - note: D3
+    - note: B2
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: volume
+      volume: 10
+    - note: C3
+      length: 48
+    - cmd: jump_to_marker_a
+  fm3:
+    - rest: true
+      length: 12
+    - cmd: set_marker_a
+    - rest: true
+      length: 12
+    - cmd: instrument
+      id: 0x5
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: C2
+      length: 6
+    - rest: true
+    - note: E2
+      length: 24
+    - note: F2
+      length: 36
+    - note: E2
+      length: 6
+    - note: D2
+    - note: E2
+    - note: F2
+    - note: G2
+    - rest: true
+    - note: A#1
+    - rest: true
+    - note: A1
+    - rest: true
+    - note: D2
+      length: 17
+    - rest: true
+      length: 7
+    - note: F2
+      length: 17
+    - rest: true
+      length: 7
+    - note: G2
+      length: 6
+    - rest: true
+    - note: F2
+    - rest: true
+    - note: E2
+      length: 24
+    - rest: true
+      length: 12
+    - note: C2
+      length: 24
+    - note: A#1
+      length: 12
+    - note: A1
+      length: 24
+    - rest: true
+      length: 12
+    - note: A1
+      length: 6
+    - rest: true
+    - note: G#1
+      length: 18
+    - rest: true
+      length: 6
+    - note: G1
+      length: 24
+    - rest: true
+      length: 12
+    - note: G1
+      length: 6
+    - rest: true
+    - note: F#1
+      length: 24
+    - note: G1
+      length: 30
+    - rest: true
+      length: 6
+    - note: D2
+    - rest: true
+    - note: G2
+    - rest: true
+    - note: F2
+    - rest: true
+    - note: E2
+      length: 30
+    - rest: true
+      length: 6
+    - note: B1
+    - rest: true
+    - note: E1
+      length: 12
+    - rest: true
+    - rest: true
+    - note: A1
+      length: 6
+    - rest: true
+    - note: C2
+      length: 17
+    - rest: true
+      length: 7
+    - note: D2
+      length: 36
+    - rest: true
+      length: 0
+    - note: C2
+      length: 6
+    - note: B1
+    - note: C2
+    - rest: true
+    - note: A1
+    - rest: true
+    - note: G#1
+      length: 24
+    - cmd: key_off
+      release: 7
+      hold: false
+    - note: A1
+    - note: C2
+    - note: D2
+    - note: G1
+    - note: B1
+    - note: C2
+    - note: F1
+    - note: A1
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B1
+    - rest: true
+      length: 36
+    - note: E2
+      length: 6
+    - note: D#2
+    - note: E2
+    - rest: true
+    - note: E1
+    - rest: true
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: A1
+      length: 12
+    - note: A1
+    - note: A1
+    - note: B1
+    - note: C#2
+    - note: B1
+    - note: A1
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: C#4
+    - note: A3
+    - note: E3
+    - note: C#3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A1
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: D2
+    - note: D2
+    - note: D2
+    - note: E2
+    - note: F#2
+    - note: E2
+    - note: D2
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: F#4
+    - note: D4
+    - note: A3
+    - note: F#3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: D2
+    - note: G1
+      length: 20
+    - rest: true
+      length: 4
+    - note: B1
+      length: 20
+    - rest: true
+      length: 4
+    - note: C2
+      length: 6
+    - rest: true
+    - note: E2
+    - rest: true
+    - note: D2
+      length: 48
+    - note: D2
+      length: 24
+    - note: G2
+      length: 30
+    - rest: true
+      length: 6
+    - note: D2
+    - rest: true
+    - note: G1
+      length: 12
+    - rest: true
+    - cmd: jump_to_marker_a
+  fm4:
+    - cmd: pan
+      left: false
+      right: true
+    - rest: true
+      length: 3
+    - cmd: transpose
+      raw: 0x10
+    - cmd: instrument
+      id: 0x5
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - note: G3
+      length: 6
+    - rest: true
+    - note: C4
+      length: 36
+    - note: B3
+      length: 6
+    - note: A3
+    - note: B3
+    - note: C4
+    - note: D4
+    - rest: true
+    - note: G3
+      length: 48
+    - rest: true
+      length: 18
+    - note: G4
+      length: 6
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: D4
+      length: 18
+    - note: C4
+      length: 6
+    - note: B3
+      length: 3
+    - note: C4
+    - note: B3
+    - note: A3
+    - note: B3
+      length: 6
+    - note: D4
+    - note: A4
+      length: 24
+    - note: G4
+    - rest: true
+      length: 18
+    - note: E4
+      length: 6
+    - note: G4
+      length: 12
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: F4
+    - note: G4
+    - note: F4
+    - note: E4
+    - note: D4
+    - rest: true
+    - note: F4
+      length: 12
+    - note: E4
+      length: 18
+    - note: D#4
+      length: 6
+    - note: E4
+    - note: G#4
+    - note: A4
+    - note: B4
+    - note: C5
+    - rest: true
+    - note: C4
+    - note: B3
+    - note: C4
+    - note: F4
+    - note: A3
+      length: 48
+    - note: B3
+      length: 6
+    - note: A#3
+    - note: B3
+    - note: D4
+    - note: G#3
+      length: 24
+    - rest: true
+      length: 12
+    - note: E3
+      length: 6
+    - rest: true
+    - note: A3
+      length: 36
+    - note: G#3
+      length: 6
+    - note: A3
+    - note: B3
+    - rest: true
+    - note: E3
+    - rest: true
+    - note: E4
+      length: 36
+    - note: D4
+      length: 6
+    - note: E4
+    - note: F4
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: C4
+    - note: B3
+    - note: C4
+    - note: E4
+    - note: A4
+      length: 18
+    - note: G4
+      length: 6
+    - note: F4
+      length: 18
+    - note: D4
+      length: 6
+    - note: B3
+    - note: A#3
+    - note: B3
+    - note: D4
+    - note: G4
+      length: 18
+    - note: F4
+      length: 6
+    - note: E4
+      length: 18
+    - note: C4
+      length: 6
+    - note: A3
+    - note: G#3
+    - note: A3
+    - note: C4
+    - note: F4
+      length: 18
+    - note: E4
+      length: 6
+    - note: D4
+    - note: E4
+    - note: F4
+    - rest: true
+    - note: E4
+      length: 72
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: C#3
+      length: 12
+    - note: C#3
+    - note: C#3
+    - note: D3
+    - note: E3
+    - note: D3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: C#3
+      length: 6
+    - note: A4
+    - note: G#4
+    - note: A4
+    - note: D#4
+    - note: E4
+    - note: C4
+    - note: C#4
+    - note: G#3
+    - note: A3
+    - note: D#3
+    - note: E3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: F#3
+      length: 12
+    - note: F#3
+    - note: F#3
+    - note: G3
+    - note: A3
+    - note: G3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F#3
+      length: 6
+    - note: D5
+    - note: C#5
+    - note: D5
+    - note: G#4
+    - note: A4
+    - note: F4
+    - note: F#4
+    - note: C#4
+    - note: D4
+      length: 12
+    - note: C4
+      length: 6
+    - note: B3
+    - rest: true
+    - note: G4
+      length: 24
+    - note: G4
+      length: 6
+    - note: F#4
+    - note: E4
+    - note: F#4
+    - note: G4
+    - rest: true
+    - note: B3
+      length: 24
+    - note: A3
+      length: 3
+    - note: B3
+    - note: A3
+      length: 30
+    - note: G3
+      length: 6
+    - note: F#3
+    - note: G3
+      length: 48
+    - rest: true
+      length: 12
+    - cmd: jump_to_marker_a
+  fm5:
+    - cmd: pan
+      left: true
+      right: false
+    - rest: true
+      length: 135
+    - cmd: transpose
+      raw: 0x10
+    - cmd: instrument
+      id: 0x5
+    - cmd: volume
+      volume: 8
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: set_marker_a
+    - rest: true
+      length: 6
+    - note: C#3
+    - note: D3
+    - note: E3
+    - rest: true
+    - note: D3
+    - note: A3
+    - note: D3
+    - rest: true
+    - note: D3
+    - note: A3
+    - note: D3
+    - note: G3
+      length: 24
+    - note: A#3
+      length: 6
+    - rest: true
+    - note: A#2
+    - note: C3
+    - note: D3
+    - note: E3
+    - note: F3
+    - note: F#3
+    - note: G3
+      length: 24
+    - note: C3
+      length: 6
+    - rest: true
+    - note: C3
+    - note: D3
+    - note: C3
+      length: 3
+    - note: D3
+    - note: C3
+      length: 24
+    - rest: true
+      length: 6
+    - note: C3
+    - rest: true
+    - note: C3
+    - rest: true
+    - note: C3
+    - note: D3
+    - note: C3
+      length: 3
+    - note: D3
+    - note: C3
+      length: 24
+    - rest: true
+      length: 6
+    - note: E3
+    - rest: true
+    - note: F3
+      length: 30
+    - rest: true
+      length: 6
+    - note: F3
+    - note: E3
+    - note: D3
+    - note: C3
+    - note: B2
+    - note: A2
+    - note: G#2
+      length: 24
+    - note: B2
+      length: 12
+    - note: D3
+      length: 6
+    - note: C3
+    - note: B2
+      length: 12
+    - rest: true
+    - rest: true
+      length: 36
+    - note: A2
+      length: 24
+    - note: G#2
+      length: 12
+    - note: A2
+      length: 24
+    - rest: true
+      length: 12
+    - note: E3
+    - note: D3
+    - note: F3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: E3
+    - note: A2
+    - note: E3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: G2
+    - note: D3
+    - note: G2
+    - note: C3
+    - note: G2
+    - note: C3
+    - note: F2
+    - note: C3
+    - note: F2
+    - note: A2
+    - note: D3
+    - rest: true
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G#3
+      length: 6
+    - note: F#3
+    - note: G#3
+      length: 30
+    - note: F#3
+      length: 6
+    - note: E3
+    - note: D3
+    - cmd: key_off
+      release: 2
+      hold: false
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+    - note: E2
+    - note: A2
+      length: 7
+    - rest: true
+      length: 5
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: E4
+      length: 12
+    - note: C#4
+    - note: A3
+    - note: E3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: C#3
+    - cmd: key_off
+      release: 2
+      hold: false
+    - note: D3
+      length: 6
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+    - note: A2
+    - note: D3
+      length: 7
+    - rest: true
+      length: 5
+    - cmd: key_off
+      release: 8
+      hold: false
+    - note: A4
+      length: 12
+    - note: F#4
+    - note: D4
+    - note: A3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F#3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: G3
+      length: 24
+    - note: G3
+    - note: G3
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G3
+      length: 30
+    - rest: true
+      length: 6
+    - note: D3
+    - rest: true
+    - note: C3
+      length: 24
+    - note: C3
+      length: 6
+    - rest: true
+    - note: A2
+    - rest: true
+    - note: B2
+      length: 3
+    - note: C3
+    - note: B2
+      length: 24
+    - rest: true
+      length: 18
+    - rest: true
+      length: 12
+    - cmd: volume
+      volume: 9
+    - note: E3
+      length: 6
+    - note: F3
+    - cmd: key_off
+      release: 6
+      hold: false
+    - note: G3
+      length: 12
+    - note: C3
+    - note: D3
+    - note: B2
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: volume
+      volume: 8
+    - note: C3
+      length: 48
+    - cmd: jump_to_marker_a
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

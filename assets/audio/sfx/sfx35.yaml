@@ -1,0 +1,99 @@
+name: <75> Latch
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x21
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: volume
+      volume: 15
+    - note: C#0
+      length: 1
+    - cmd: volume
+      volume: 12
+    - note: C#1
+    - cmd: volume
+      volume: 15
+    - note: C#1
+    - cmd: volume
+      volume: 12
+    - note: C#2
+    - cmd: volume
+      volume: 8
+    - note: C#3
+    - cmd: volume
+      volume: 15
+    - note: F0
+    - cmd: volume
+      volume: 12
+    - note: F1
+    - cmd: volume
+      volume: 15
+    - note: F1
+    - cmd: volume
+      volume: 12
+    - note: F2
+    - cmd: volume
+      volume: 8
+    - note: F3
+    - cmd: volume
+      volume: 7
+    - note: F4
+    - cmd: volume
+      volume: 5
+    - note: F5
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x21
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: volume
+      volume: 15
+    - note: C0
+      length: 1
+    - cmd: volume
+      volume: 12
+    - note: C1
+    - cmd: volume
+      volume: 15
+    - note: C1
+    - cmd: volume
+      volume: 12
+    - note: C2
+    - cmd: volume
+      volume: 8
+    - note: C3
+    - cmd: volume
+      volume: 15
+    - note: E0
+    - cmd: volume
+      volume: 12
+    - note: E1
+    - cmd: volume
+      volume: 15
+    - note: E1
+    - cmd: volume
+      volume: 12
+    - note: E2
+    - cmd: volume
+      volume: 8
+    - note: E3
+    - cmd: volume
+      volume: 7
+    - note: E4
+    - cmd: volume
+      volume: 5
+    - note: E5
+      length: 6
+    - cmd: end
+  fm6:
+    - cmd: end

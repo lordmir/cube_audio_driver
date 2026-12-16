@@ -1,0 +1,11 @@
+name: <65> Player Die
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: E1
+      length: 63
+    - cmd: end

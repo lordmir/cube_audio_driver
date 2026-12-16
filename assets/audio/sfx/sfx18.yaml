@@ -1,0 +1,35 @@
+name: <58> Door Lock
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x4a
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0xf0
+    - note: F0
+      length: 4
+    - note: F0
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x46
+    - cmd: volume
+      volume: 13
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0xf0
+    - note: D0
+      length: 2
+    - note: D0
+      length: 6
+    - cmd: end
+  fm6:
+    - cmd: end

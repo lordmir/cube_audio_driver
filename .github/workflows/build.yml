@@ -1,0 +1,86 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }} Release
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows MSVC
+            runner: windows-2022
+            dir: vs2022
+            files: Release/cube_audio_driver.dll Release/cube_audio_driver.lib Release/cube_player.exe Release/SDL3.dll
+          - name: Linux GCC
+            runner: ubuntu-24.04
+            dir: linux
+            files: libcube_audio_driver.so* libSDL3.so* cube_player
+          - name: WebAssembly
+            runner: ubuntu-24.04
+            dir: wasm
+            files: libcube_audio_driver.a _deps/yaml-cpp-build/libyaml-cpp.a cube_player.js cube_player.wasm cube_tone.html cube_tone.js cube_tone.wasm
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Configure Windows
+        if: matrix.dir == 'vs2022'
+        run: cmake --preset vs2022
+
+      - name: Install Linux audio development libraries
+        if: matrix.dir == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libpulse-dev
+
+      - name: Configure Linux
+        if: matrix.dir == 'linux'
+        run: cmake --preset linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++
+
+      - name: Install Emscripten and configure WebAssembly
+        if: matrix.dir == 'wasm'
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 7.0.5 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          sdk="$RUNNER_TEMP/emsdk"
+          "$sdk/emsdk" install 7.0.5
+          "$sdk/emsdk" activate 7.0.5
+          source "$sdk/emsdk_env.sh"
+          dirname "$EMSDK_NODE" >> "$GITHUB_PATH"
+          echo "$EMSDK/upstream/emscripten" >> "$GITHUB_PATH"
+          echo "EMSDK=$EMSDK" >> "$GITHUB_ENV"
+          emcmake cmake -S . -B build/wasm -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build/${{ matrix.dir }} --config Release --parallel 4
+
+      - name: Test
+        run: ctest --test-dir build/${{ matrix.dir }} -C Release --output-on-failure --no-tests=error
+
+      - name: Package library, headers and player
+        shell: bash
+        run: |
+          mkdir licenses
+          cp third_party/ymfm/LICENSE licenses/ymfm.txt
+          cp third_party/emu76489/LICENSE licenses/emu76489.txt
+          cp build/${{ matrix.dir }}/_deps/yaml-cpp-src/LICENSE licenses/yaml-cpp.txt
+          cp build/${{ matrix.dir }}/_deps/sdl3-src/LICENSE.txt licenses/SDL3.txt
+          cd build/${{ matrix.dir }}
+          tar -czf ../../cube_audio_driver-${{ matrix.dir }}.tar.gz ${{ matrix.files }} -C ../.. licenses -C cube_audio_driver include
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cube_audio_driver-${{ matrix.dir }}
+          path: cube_audio_driver-${{ matrix.dir }}.tar.gz
+          if-no-files-found: error

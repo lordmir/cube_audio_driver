@@ -1,0 +1,40 @@
+name: <5F> Throw Alt
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 2
+      volume: 15
+    - cmd: key_off
+      release: 4
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: F3
+      length: 1
+    - note: A3
+    - cmd: volume
+      envelope: 2
+      volume: 14
+    - note: B3
+    - note: D4
+    - note: F4
+    - cmd: end
+  psg_noise:
+    - cmd: end

@@ -1,0 +1,24 @@
+name: <74> Permanent Switch
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x25
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: E5
+      length: 6
+    - note: C5
+    - note: E5
+    - note: C5
+      length: 24
+    - cmd: end
+  fm6:
+    - cmd: end

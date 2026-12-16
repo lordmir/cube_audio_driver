@@ -1,0 +1,325 @@
+name: "[0B] The Death God's Invitation"
+tempo: 208
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4a
+    - note: F4
+      length: 10
+    - rest: true
+      length: 14
+    - note: F4
+      length: 10
+    - rest: true
+      length: 14
+    - note: F4
+      length: 10
+    - rest: true
+      length: 14
+    - cmd: begin_loop
+      count: 2
+    - note: F4
+      length: 20
+    - rest: true
+      length: 4
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+      length: 6
+    - rest: true
+      length: 18
+    - note: F4
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: end_loop
+    - note: F4
+      length: 60
+    - rest: true
+      length: 12
+    - note: F4
+      length: 4
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+    - rest: true
+    - note: F4
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4a
+    - note: A#3
+      length: 10
+    - rest: true
+      length: 14
+    - note: A#3
+      length: 10
+    - rest: true
+      length: 14
+    - note: A#3
+      length: 10
+    - rest: true
+      length: 14
+    - cmd: begin_loop
+      count: 2
+    - note: A#3
+      length: 20
+    - rest: true
+      length: 4
+    - note: A#3
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: A#3
+    - rest: true
+    - note: A#3
+      length: 6
+    - rest: true
+      length: 18
+    - note: A#3
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: end_loop
+    - note: F3
+      length: 60
+    - rest: true
+      length: 12
+    - note: F3
+      length: 4
+    - rest: true
+    - note: F3
+    - rest: true
+    - note: F3
+    - rest: true
+    - note: F3
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - cmd: instrument
+      id: 0xd
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4a
+    - note: D#3
+      length: 10
+    - rest: true
+      length: 14
+    - note: D#3
+      length: 10
+    - rest: true
+      length: 14
+    - note: F3
+      length: 10
+    - rest: true
+      length: 14
+    - cmd: begin_loop
+      count: 2
+    - note: G3
+      length: 20
+    - rest: true
+      length: 4
+    - note: F3
+    - rest: true
+    - note: F3
+    - rest: true
+    - note: F3
+    - rest: true
+    - note: D#3
+      length: 6
+    - rest: true
+      length: 18
+    - note: D#3
+      length: 6
+    - rest: true
+      length: 18
+    - cmd: end_loop
+    - note: C#3
+      length: 60
+    - rest: true
+      length: 12
+    - note: C#3
+      length: 4
+    - rest: true
+    - note: C#3
+    - rest: true
+    - note: C#3
+    - rest: true
+    - note: C3
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4a
+    - note: F2
+      length: 12
+    - rest: true
+    - note: A#2
+    - rest: true
+    - note: C3
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: D#3
+      length: 22
+    - rest: true
+      length: 2
+    - note: D3
+      length: 6
+    - rest: true
+      length: 2
+    - note: C3
+      length: 6
+    - rest: true
+      length: 2
+    - note: A#2
+      length: 6
+    - rest: true
+      length: 2
+    - note: C3
+      length: 8
+    - rest: true
+      length: 16
+    - note: F3
+      length: 8
+    - rest: true
+      length: 16
+    - cmd: end_loop
+    - note: G#3
+      length: 62
+    - rest: true
+      length: 10
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: A3
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - rest: true
+      length: 6
+    - cmd: transpose
+      raw: 0x20
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4a
+    - note: F2
+      length: 12
+    - rest: true
+    - note: A#2
+    - rest: true
+    - note: C3
+    - rest: true
+    - cmd: begin_loop
+      count: 2
+    - note: D#3
+      length: 22
+    - rest: true
+      length: 2
+    - note: D3
+      length: 6
+    - rest: true
+      length: 2
+    - note: C3
+      length: 6
+    - rest: true
+      length: 2
+    - note: A#2
+      length: 6
+    - rest: true
+      length: 2
+    - note: C3
+      length: 8
+    - rest: true
+      length: 16
+    - note: F3
+      length: 8
+    - rest: true
+      length: 16
+    - cmd: end_loop
+    - note: G#3
+      length: 62
+    - rest: true
+      length: 10
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: G#3
+      length: 6
+    - rest: true
+      length: 2
+    - note: A3
+      length: 96
+    - rest: true
+      length: 1
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

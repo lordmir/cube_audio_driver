@@ -1,0 +1,736 @@
+name: "[0A] Mysterious Island"
+tempo: 204
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0x38
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2f
+    - note: D4
+      length: 60
+    - rest: true
+      length: 12
+    - note: G3
+      length: 8
+    - rest: true
+      length: 16
+    - note: C4
+      length: 28
+    - rest: true
+      length: 10
+    - note: D4
+    - note: D4
+      length: 60
+    - rest: true
+      length: 12
+    - note: G3
+      length: 8
+    - rest: true
+      length: 14
+    - note: C4
+      length: 8
+    - rest: true
+      length: 10
+    - note: D4
+      length: 8
+    - rest: true
+    - note: E4
+    - rest: true
+    - note: F4
+      length: 60
+    - rest: true
+      length: 12
+    - note: A#3
+      length: 8
+    - rest: true
+      length: 16
+    - note: D#4
+      length: 28
+    - rest: true
+      length: 10
+    - note: F4
+    - note: F4
+      length: 60
+    - rest: true
+      length: 12
+    - note: A#3
+      length: 8
+    - rest: true
+      length: 14
+    - note: D#4
+      length: 8
+    - rest: true
+      length: 10
+    - note: F4
+      length: 8
+    - rest: true
+    - note: G4
+    - rest: true
+    - note: A4
+      length: 10
+    - rest: true
+      length: 14
+    - note: F#4
+      length: 10
+    - rest: true
+      length: 14
+    - note: D4
+      length: 10
+    - rest: true
+      length: 14
+    - note: B3
+      length: 10
+    - rest: true
+      length: 14
+    - note: G3
+      length: 28
+    - rest: true
+      length: 10
+    - note: A3
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: B3
+      length: 144
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B3
+      length: 160
+    - rest: true
+      length: 7
+    - cmd: end
+  fm2:
+    - rest: true
+      length: 48
+    - cmd: instrument
+      id: 0x1b
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2f
+    - note: D2
+      length: 30
+    - rest: true
+      length: 8
+    - note: D2
+      length: 10
+    - note: D3
+      length: 72
+    - rest: true
+      length: 24
+    - note: D2
+      length: 30
+    - rest: true
+      length: 8
+    - note: D2
+      length: 10
+    - note: D3
+      length: 72
+    - rest: true
+      length: 24
+    - note: A#1
+      length: 30
+    - rest: true
+      length: 8
+    - note: A#1
+      length: 10
+    - note: A#2
+      length: 72
+    - rest: true
+      length: 24
+    - note: A#2
+      length: 30
+    - rest: true
+      length: 8
+    - note: A#2
+      length: 10
+    - note: A#3
+      length: 48
+    - rest: true
+      length: 144
+    - rest: true
+      length: 72
+    - note: F#2
+      length: 10
+    - rest: true
+      length: 14
+    - note: B2
+      length: 38
+    - note: C#3
+      length: 10
+    - note: D#3
+      length: 160
+    - rest: true
+      length: 7
+    - cmd: end
+  fm3:
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2f
+    - cmd: begin_loop
+      count: 2
+    - rest: true
+      length: 24
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 11
+    - note: D2
+      length: 8
+    - note: G2
+    - note: A2
+    - note: C3
+    - note: G2
+    - note: A2
+    - note: C3
+    - note: D3
+    - note: A2
+    - note: C3
+    - note: D3
+    - note: G3
+    - note: D3
+    - note: G3
+    - note: A3
+    - cmd: end_loop
+    - cmd: begin_loop
+      count: 2
+    - rest: true
+      length: 24
+    - note: F2
+      length: 8
+    - note: A#2
+    - note: C3
+    - note: D#3
+    - note: A#2
+    - note: C3
+    - note: D#3
+    - note: F3
+    - note: C3
+    - note: D#3
+    - note: F3
+    - note: A#3
+    - note: F3
+    - note: A#3
+    - note: C4
+    - cmd: end_loop
+    - note: A4
+      length: 8
+    - note: A4
+    - note: A4
+    - note: F#4
+    - note: F#4
+    - note: F#4
+    - note: D4
+    - note: D4
+    - note: D4
+    - note: B3
+    - note: B3
+    - note: B3
+    - note: G3
+      length: 28
+    - rest: true
+      length: 10
+    - note: A3
+    - note: B3
+      length: 12
+    - rest: true
+    - note: B2
+      length: 8
+    - note: E3
+    - note: F#3
+    - note: A3
+    - note: F#3
+    - note: A3
+    - note: B3
+    - note: C#4
+    - note: E4
+    - note: F#4
+      length: 208
+    - rest: true
+      length: 7
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0x1e
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2f
+    - cmd: begin_loop
+      count: 2
+    - rest: true
+      length: 48
+    - cmd: key_off
+      release: 0
+      hold: true
+    - cmd: key_off
+      portamento_off: true
+    - note: F0
+      length: 2
+    - cmd: key_off
+      portamento_speed: 32
+    - note: F#0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: G0
+      length: 92
+    - cmd: end_loop
+    - rest: true
+      length: 48
+    - cmd: key_off
+      release: 0
+      hold: true
+    - cmd: key_off
+      portamento_off: true
+    - note: G#0
+      length: 2
+    - cmd: key_off
+      portamento_speed: 32
+    - note: A0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A#0
+      length: 92
+    - rest: true
+      length: 48
+    - cmd: key_off
+      release: 0
+      hold: true
+    - cmd: key_off
+      portamento_off: true
+    - note: E0
+      length: 2
+    - cmd: key_off
+      portamento_speed: 32
+    - note: F0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: F#0
+      length: 92
+    - cmd: key_off
+      portamento_off: true
+    - note: G0
+      length: 10
+    - rest: true
+      length: 14
+    - note: B0
+      length: 10
+    - rest: true
+      length: 14
+    - note: C1
+      length: 10
+    - rest: true
+      length: 14
+    - note: E1
+      length: 10
+    - rest: true
+      length: 38
+    - note: D1
+      length: 24
+    - rest: true
+      length: 48
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A0
+      length: 2
+    - cmd: key_off
+      portamento_speed: 32
+    - note: A#0
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B0
+      length: 252
+    - rest: true
+      length: 7
+    - cmd: end
+  fm5:
+    - cmd: transpose
+      raw: 0x20
+    - rest: true
+      length: 6
+    - cmd: instrument
+      id: 0x38
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2f
+    - note: D4
+      length: 60
+    - rest: true
+      length: 12
+    - note: G3
+      length: 8
+    - rest: true
+      length: 16
+    - note: C4
+      length: 28
+    - rest: true
+      length: 10
+    - note: D4
+    - note: D4
+      length: 60
+    - rest: true
+      length: 12
+    - note: G3
+      length: 8
+    - rest: true
+      length: 14
+    - note: C4
+      length: 8
+    - rest: true
+      length: 10
+    - note: D4
+      length: 8
+    - rest: true
+    - note: E4
+    - rest: true
+    - note: F4
+      length: 60
+    - rest: true
+      length: 12
+    - note: A#3
+      length: 8
+    - rest: true
+      length: 16
+    - note: D#4
+      length: 28
+    - rest: true
+      length: 10
+    - note: F4
+    - note: F4
+      length: 60
+    - rest: true
+      length: 12
+    - note: A#3
+      length: 8
+    - rest: true
+      length: 14
+    - note: D#4
+      length: 8
+    - rest: true
+      length: 10
+    - note: F4
+      length: 8
+    - rest: true
+    - note: G4
+    - rest: true
+    - note: A4
+      length: 10
+    - rest: true
+      length: 14
+    - note: F#4
+      length: 10
+    - rest: true
+      length: 14
+    - note: D4
+      length: 10
+    - rest: true
+      length: 14
+    - note: B3
+      length: 10
+    - rest: true
+      length: 14
+    - note: G3
+      length: 28
+    - rest: true
+      length: 10
+    - note: A3
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: B3
+      length: 144
+    - cmd: vibrato
+      id: 0x20
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B3
+      length: 160
+    - rest: true
+      length: 1
+    - cmd: end
+  dac:
+    - cmd: begin_loop
+      count: 4
+    - sample: 6
+      length: 48
+    - sample: 1
+      length: 24
+    - sample: 10
+    - sample: 10
+      length: 4
+    - sample: 11
+    - sample: 11
+    - sample: 11
+    - sample: 11
+    - sample: 12
+    - sample: 10
+      length: 24
+    - cmd: end_loop
+    - sample: 10
+      length: 24
+    - sample: 10
+    - sample: 10
+    - sample: 10
+    - sample: 10
+      length: 4
+    - sample: 11
+    - sample: 11
+    - sample: 11
+    - sample: 11
+    - sample: 12
+    - sample: 2
+      length: 24
+    - sample: 6
+      length: 48
+    - sample: 1
+      length: 96
+    - rest: true
+      length: 160
+    - cmd: end
+  psg1:
+    - cmd: volume
+      envelope: 7
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4f
+    - note: A3
+      length: 60
+    - rest: true
+      length: 12
+    - note: D3
+      length: 8
+    - rest: true
+      length: 16
+    - note: G3
+      length: 28
+    - rest: true
+      length: 10
+    - note: A3
+    - note: A3
+      length: 60
+    - rest: true
+      length: 12
+    - note: D3
+      length: 8
+    - rest: true
+      length: 14
+    - note: G3
+      length: 8
+    - rest: true
+      length: 10
+    - note: A3
+      length: 8
+    - rest: true
+    - note: B3
+    - rest: true
+    - note: C4
+      length: 60
+    - rest: true
+      length: 12
+    - note: F3
+      length: 8
+    - rest: true
+      length: 16
+    - note: A#3
+      length: 28
+    - rest: true
+      length: 10
+    - note: C4
+    - note: C4
+      length: 60
+    - rest: true
+      length: 12
+    - note: F3
+      length: 8
+    - rest: true
+      length: 14
+    - note: A#3
+      length: 8
+    - rest: true
+      length: 10
+    - note: C4
+      length: 8
+    - rest: true
+    - note: D4
+    - rest: true
+    - note: F#4
+      length: 10
+    - rest: true
+      length: 14
+    - note: D#4
+      length: 10
+    - rest: true
+      length: 14
+    - note: B3
+      length: 10
+    - rest: true
+      length: 14
+    - note: G#3
+      length: 10
+    - rest: true
+      length: 14
+    - note: E3
+      length: 28
+    - rest: true
+      length: 10
+    - note: E3
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: D#3
+      length: 144
+    - cmd: vibrato
+      id: 0x40
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: D#3
+      length: 160
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 7
+    - cmd: end
+  psg2:
+    - cmd: volume
+      envelope: 7
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x4f
+    - note: G3
+      length: 60
+    - rest: true
+      length: 12
+    - note: C3
+      length: 8
+    - rest: true
+      length: 16
+    - note: F3
+      length: 28
+    - rest: true
+      length: 10
+    - note: G3
+    - note: G3
+      length: 60
+    - rest: true
+      length: 12
+    - note: C3
+      length: 8
+    - rest: true
+      length: 14
+    - note: F3
+      length: 8
+    - rest: true
+      length: 10
+    - note: G3
+      length: 8
+    - rest: true
+    - note: A3
+    - rest: true
+    - note: A#3
+      length: 60
+    - rest: true
+      length: 12
+    - note: D#3
+      length: 8
+    - rest: true
+      length: 16
+    - note: G#3
+      length: 28
+    - rest: true
+      length: 10
+    - note: A#3
+    - note: A#3
+      length: 60
+    - rest: true
+      length: 12
+    - note: D#3
+      length: 8
+    - rest: true
+      length: 14
+    - note: G#3
+      length: 8
+    - rest: true
+      length: 10
+    - note: A#3
+      length: 8
+    - rest: true
+    - note: C4
+    - rest: true
+    - note: D4
+      length: 10
+    - rest: true
+      length: 14
+    - note: B3
+      length: 10
+    - rest: true
+      length: 14
+    - note: G3
+      length: 10
+    - rest: true
+      length: 14
+    - note: E3
+      length: 10
+    - rest: true
+      length: 14
+    - note: C3
+      length: 28
+    - rest: true
+      length: 10
+    - note: C3
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: B2
+      length: 144
+    - cmd: vibrato
+      id: 0x40
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: B2
+      length: 160
+    - cmd: volume
+      envelope: 0
+      volume: 0
+    - rest: true
+      length: 7
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

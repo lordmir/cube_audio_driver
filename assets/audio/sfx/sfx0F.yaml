@@ -1,0 +1,11 @@
+name: <4F> Cymbal
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: F0
+      length: 60
+    - cmd: end

@@ -1,0 +1,11 @@
+name: <50> Snare Drum
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: F#0
+      length: 70
+    - cmd: end

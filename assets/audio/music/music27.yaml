@@ -1,0 +1,360 @@
+name: Track 27h
+tempo: 201
+autofade: 0
+channels:
+  fm1:
+    - cmd: set_marker_a
+    - rest: true
+      length: 2
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: D6
+      length: 48
+    - note: F5
+      length: 96
+    - rest: true
+      length: 48
+    - note: E5
+    - note: F#5
+    - note: G#5
+    - note: A5
+    - note: B5
+    - note: C#6
+    - note: D6
+    - note: E6
+    - note: G6
+    - note: A5
+      length: 12
+    - rest: true
+      length: 36
+    - note: A6
+      length: 12
+    - rest: true
+    - note: A5
+    - rest: true
+      length: 60
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: D6
+      length: 48
+    - note: F6
+      length: 96
+    - rest: true
+      length: 48
+    - rest: true
+    - note: F#6
+    - note: C#6
+    - note: D6
+    - note: A#5
+    - note: B5
+    - note: G#5
+    - note: A5
+    - note: C#5
+    - note: D5
+      length: 12
+    - rest: true
+      length: 34
+    - note: B4
+      length: 48
+    - note: A4
+    - cmd: jump_to_marker_a
+  fm2:
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: set_marker_a
+    - note: F#5
+      length: 96
+    - note: F5
+      length: 48
+    - note: F#5
+      length: 96
+    - note: F5
+      length: 48
+    - note: F#5
+      length: 96
+    - note: F#5
+      length: 48
+    - note: D5
+      length: 96
+    - rest: true
+      length: 48
+    - note: G#4
+    - note: A4
+    - note: B4
+    - note: C#5
+    - note: D5
+    - note: E5
+    - note: F5
+      length: 72
+    - note: E5
+      length: 24
+    - note: D5
+      length: 48
+    - note: C#5
+      length: 12
+    - rest: true
+      length: 36
+    - note: G#6
+      length: 4
+    - rest: true
+      length: 20
+    - note: G#5
+      length: 4
+    - rest: true
+      length: 68
+    - note: F#5
+      length: 96
+    - note: F5
+      length: 48
+    - note: F#5
+      length: 96
+    - note: F5
+      length: 48
+    - note: F#5
+      length: 96
+    - note: F#5
+      length: 48
+    - note: D5
+    - note: B4
+      length: 24
+    - note: C#5
+    - note: D5
+    - note: F5
+    - note: F#5
+      length: 48
+    - note: A5
+    - note: G5
+    - note: F#5
+    - note: D5
+      length: 96
+    - note: C#5
+    - note: G4
+      length: 48
+    - note: F#4
+      length: 12
+    - rest: true
+      length: 36
+    - note: G4
+      length: 24
+    - note: D4
+    - note: C#4
+    - note: E4
+    - cmd: jump_to_marker_a
+  fm3:
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - cmd: set_marker_a
+    - note: D4
+      length: 48
+    - note: A4
+    - note: A3
+    - note: D4
+    - note: A4
+    - note: A3
+    - note: D4
+    - note: A4
+    - note: A3
+    - note: A#3
+    - note: G#4
+      length: 24
+    - note: G4
+    - note: F4
+    - note: D4
+    - note: E4
+      length: 96
+    - note: E4
+      length: 48
+    - note: A4
+      length: 96
+    - note: A3
+      length: 48
+    - note: B3
+      length: 96
+    - note: A#3
+      length: 48
+    - note: A3
+      length: 12
+    - rest: true
+      length: 84
+    - note: A4
+      length: 6
+    - rest: true
+      length: 18
+    - note: A3
+      length: 6
+    - rest: true
+      length: 18
+    - note: D4
+      length: 48
+    - note: A4
+    - note: A3
+    - note: D4
+    - note: A4
+    - note: A3
+    - note: D4
+    - note: A4
+    - note: A3
+    - note: B3
+    - note: D4
+      length: 24
+    - note: E4
+    - note: F4
+    - note: G#4
+    - note: A4
+      length: 144
+    - note: B4
+      length: 96
+    - note: G4
+      length: 48
+    - note: A4
+      length: 96
+    - note: A3
+      length: 48
+    - note: D4
+      length: 12
+    - rest: true
+      length: 36
+    - note: E3
+      length: 48
+    - note: A3
+    - cmd: jump_to_marker_a
+  fm4:
+    - cmd: transpose
+      raw: 0x20
+    - cmd: set_marker_a
+    - cmd: pan
+      left: true
+      right: false
+    - rest: true
+      length: 4
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 8
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: D6
+      length: 48
+    - note: F5
+      length: 96
+    - rest: true
+      length: 48
+    - note: E5
+    - note: F#5
+    - note: G#5
+    - note: A5
+    - note: B5
+    - note: C#6
+    - note: D6
+    - note: E6
+    - note: G6
+    - note: A5
+      length: 12
+    - rest: true
+      length: 36
+    - note: A6
+      length: 12
+    - rest: true
+    - note: A5
+    - rest: true
+      length: 60
+    - cmd: pan
+      left: false
+      right: true
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: G#5
+      length: 48
+    - note: A5
+      length: 96
+    - note: D6
+      length: 48
+    - note: F6
+      length: 96
+    - rest: true
+      length: 48
+    - rest: true
+    - note: F#6
+    - note: C#6
+    - note: D6
+    - note: A#5
+    - note: B5
+    - note: G#5
+    - note: A5
+    - note: C#5
+    - note: D5
+      length: 12
+    - rest: true
+      length: 34
+    - note: B4
+      length: 48
+    - note: A4
+    - cmd: jump_to_marker_a
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

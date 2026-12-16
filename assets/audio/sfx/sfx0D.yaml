@@ -1,0 +1,43 @@
+name: <4D> Warp
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x40
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0xa0
+    - cmd: volume
+      volume: 10
+    - note: F3
+      length: 3
+    - cmd: volume
+      volume: 11
+    - note: F3
+    - cmd: volume
+      volume: 12
+    - note: F#3
+    - cmd: volume
+      volume: 13
+    - note: A3
+    - cmd: volume
+      volume: 14
+    - note: A#3
+    - cmd: volume
+      volume: 15
+    - note: B3
+    - note: C4
+    - note: C#4
+    - note: D4
+    - note: D#4
+    - note: D#4
+    - note: D#4
+    - note: E4
+      length: 48
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - cmd: end

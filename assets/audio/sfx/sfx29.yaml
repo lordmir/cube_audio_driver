@@ -1,0 +1,64 @@
+name: <69> Pick Up Item
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 1
+      volume: 14
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: C5
+      length: 2
+    - note: F5
+      length: 3
+    - note: C6
+      length: 6
+    - cmd: volume
+      envelope: 1
+      volume: 11
+    - note: C5
+      length: 2
+    - note: F5
+      length: 3
+    - note: C6
+      length: 6
+    - cmd: volume
+      envelope: 1
+      volume: 7
+    - note: C5
+      length: 2
+    - note: F5
+      length: 3
+    - note: C6
+      length: 6
+    - cmd: volume
+      envelope: 1
+      volume: 2
+    - note: C5
+      length: 2
+    - note: F5
+      length: 3
+    - note: C6
+      length: 6
+    - cmd: end
+  psg_noise:
+    - cmd: end

@@ -1,0 +1,11 @@
+name: <64> Player Take Damage Alt
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: D#1
+      length: 15
+    - cmd: end

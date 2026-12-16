@@ -1,0 +1,359 @@
+name: "[0C] Deserted Street Corner"
+tempo: 196
+autofade: 0
+channels:
+  fm1:
+    - cmd: set_marker_a
+    - cmd: instrument
+      id: 0x12
+    - cmd: volume
+      volume: 13
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A6
+      length: 72
+    - cmd: key_off
+      portamento_speed: 7
+    - note: A#6
+      length: 3
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 12
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 11
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 10
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 9
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 8
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 7
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 5
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 4
+    - note: A#6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A6
+    - rest: true
+      length: 96
+    - rest: true
+    - rest: true
+    - cmd: jump_to_marker_a
+  fm2:
+    - cmd: set_marker_a
+    - rest: true
+      length: 2
+    - cmd: pan
+      left: false
+      right: true
+    - cmd: transpose
+      raw: 0x20
+    - cmd: instrument
+      id: 0x12
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A6
+      length: 72
+    - cmd: key_off
+      portamento_speed: 7
+    - note: A#6
+      length: 3
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 10
+    - note: A#6
+    - note: A6
+    - rest: true
+      length: 48
+    - cmd: volume
+      volume: 13
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A6
+      length: 72
+    - cmd: key_off
+      portamento_speed: 7
+    - note: A#6
+      length: 3
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 12
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 11
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 10
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 9
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 8
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 7
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 5
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 4
+    - note: A#6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A6
+    - rest: true
+      length: 46
+    - cmd: jump_to_marker_a
+  fm3:
+    - cmd: set_marker_a
+    - cmd: pan
+      left: true
+      right: false
+    - rest: true
+      length: 1
+    - cmd: transpose
+      raw: 0x10
+    - cmd: instrument
+      id: 0x12
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x4c
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A6
+      length: 72
+    - cmd: key_off
+      portamento_speed: 7
+    - note: A#6
+      length: 3
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 10
+    - note: A#6
+    - note: A6
+    - rest: true
+      length: 5
+    - cmd: volume
+      volume: 13
+    - cmd: key_off
+      release: 0
+      hold: true
+    - note: A6
+      length: 72
+    - cmd: key_off
+      portamento_speed: 7
+    - note: A#6
+      length: 3
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 12
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 11
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 10
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 9
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 8
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 7
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 6
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 5
+    - note: A#6
+    - note: A6
+    - cmd: volume
+      volume: 4
+    - note: A#6
+    - cmd: key_off
+      release: 1
+      hold: false
+    - note: A6
+    - rest: true
+      length: 89
+    - cmd: jump_to_marker_a
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

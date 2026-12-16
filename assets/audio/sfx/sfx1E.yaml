@@ -1,0 +1,22 @@
+name: <5E> Climb
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x3d
+    - cmd: volume
+      volume: 15
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A3
+      length: 4
+    - note: A3
+      length: 6
+    - cmd: end
+  fm6:
+    - cmd: end

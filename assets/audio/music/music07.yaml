@@ -1,0 +1,193 @@
+name: "[07] Beneath the Mysterious Tree"
+tempo: 188
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G4
+      length: 16
+    - note: A#4
+      length: 14
+    - note: A4
+      length: 13
+    - note: G#4
+      length: 12
+    - note: G4
+      length: 11
+    - note: A#4
+      length: 10
+    - note: A4
+      length: 9
+    - note: G#4
+    - note: F4
+      length: 6
+    - note: C#4
+      length: 5
+    - note: F4
+      length: 4
+    - note: G#4
+    - note: B4
+      length: 3
+    - note: C#5
+    - note: F5
+    - note: D#5
+      length: 68
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: D#4
+      length: 16
+    - note: G4
+      length: 14
+    - note: F4
+      length: 13
+    - note: E4
+      length: 12
+    - note: D#4
+      length: 11
+    - note: G4
+      length: 10
+    - note: F4
+      length: 9
+    - note: E4
+    - note: F3
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - rest: true
+      length: 8
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: A#3
+      length: 15
+    - note: D#4
+      length: 14
+    - note: C4
+      length: 12
+    - note: B3
+    - note: A#3
+      length: 10
+    - note: D#4
+    - note: C4
+      length: 8
+    - note: B3
+      length: 5
+    - cmd: volume
+      volume: 10
+    - note: B2
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G#3
+      length: 16
+    - note: E3
+      length: 14
+    - note: F#3
+      length: 13
+    - note: G3
+      length: 12
+    - note: G#3
+      length: 11
+    - note: E3
+      length: 10
+    - note: F#3
+      length: 9
+    - note: G3
+    - cmd: instrument
+      id: 0x22
+    - note: C#1
+      length: 96
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: transpose
+      raw: 0x20
+    - rest: true
+      length: 6
+    - cmd: instrument
+      id: 0x1a
+    - cmd: volume
+      volume: 9
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: G4
+      length: 16
+    - note: A#4
+      length: 14
+    - note: A4
+      length: 13
+    - note: G#4
+      length: 12
+    - note: G4
+      length: 11
+    - note: A#4
+      length: 10
+    - note: A4
+      length: 9
+    - note: G#4
+    - note: F4
+      length: 6
+    - note: C#4
+      length: 5
+    - note: F4
+      length: 4
+    - note: G#4
+    - note: B4
+      length: 3
+    - note: C#5
+    - note: F5
+    - note: D#5
+      length: 68
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end

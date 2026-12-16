@@ -1,0 +1,77 @@
+name: <7A> Poison
+type: 2
+channels:
+  fm4:
+    - cmd: instrument
+      id: 0x6
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: begin_loop
+      count: 2
+    - note: G#3
+      length: 3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: G#4
+    - note: A#4
+    - note: D5
+    - note: C#4
+    - note: G#4
+    - note: A4
+    - note: B4
+    - note: D#5
+    - note: G5
+    - note: F5
+    - cmd: end_loop
+    - note: C#5
+      length: 3
+    - note: C5
+    - rest: true
+      length: 5
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x6
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - cmd: pan
+      left: false
+      right: true
+    - rest: true
+      length: 2
+    - cmd: begin_loop
+      count: 2
+    - note: G#3
+      length: 3
+    - note: C#4
+    - note: D4
+    - note: E4
+    - note: G#4
+    - note: A#4
+    - note: D5
+    - note: C#4
+    - note: G#4
+    - note: A4
+    - note: B4
+    - note: D#5
+    - note: G5
+    - note: F5
+    - cmd: end_loop
+    - note: C#5
+      length: 3
+    - note: C5
+    - rest: true
+    - cmd: end
+  fm6:
+    - cmd: end

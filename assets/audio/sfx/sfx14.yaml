@@ -1,0 +1,20 @@
+name: <54> Fall
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0x49
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0xb0
+    - note: A5
+      length: 36
+    - cmd: end
+  fm6:
+    - cmd: end

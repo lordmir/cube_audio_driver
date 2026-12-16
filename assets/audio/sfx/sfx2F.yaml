@@ -1,0 +1,11 @@
+name: <6F> Enemy Die Alt
+type: 2
+channels:
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  fm6:
+    - note: G1
+      length: 81
+    - cmd: end

@@ -1,0 +1,64 @@
+name: <6B> Kazalt Warp
+type: 1
+channels:
+  fm1:
+    - cmd: end
+  fm2:
+    - cmd: end
+  fm3:
+    - cmd: end
+  fm4:
+    - cmd: end
+  fm5:
+    - cmd: end
+  dac:
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: volume
+      envelope: 2
+      volume: 14
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A1
+      length: 1
+    - note: A2
+    - note: A1
+    - note: A2
+    - note: G#3
+    - note: F#3
+    - note: G#3
+    - note: F#3
+    - note: G#3
+      length: 4
+    - cmd: volume
+      envelope: 2
+      volume: 11
+    - note: A2
+      length: 1
+    - note: G#3
+    - note: F#3
+    - note: G#3
+    - note: F#3
+    - note: G#3
+      length: 4
+    - cmd: volume
+      envelope: 2
+      volume: 7
+    - note: A2
+      length: 1
+    - note: G#3
+    - note: F#3
+    - note: G#3
+    - note: F#3
+    - note: G#3
+      length: 4
+    - cmd: end
+  psg_noise:
+    - cmd: end

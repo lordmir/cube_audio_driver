@@ -1,0 +1,146 @@
+name: <79> Mir Warp
+type: 2
+channels:
+  fm4:
+    - cmd: pan
+      left: false
+      right: true
+    - cmd: instrument
+      id: 0x3b
+    - cmd: volume
+      volume: 7
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 8
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 9
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 10
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 11
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 12
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 13
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: pan
+      left: true
+      right: false
+    - rest: true
+      length: 4
+    - cmd: instrument
+      id: 0x3b
+    - cmd: volume
+      volume: 8
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 9
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 10
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 11
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 12
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 13
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - cmd: volume
+      volume: 14
+    - note: A#4
+      length: 1
+    - note: C5
+    - note: D5
+    - note: E5
+      length: 5
+    - rest: true
+    - cmd: end
+  fm6:
+    - cmd: end

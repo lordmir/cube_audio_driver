@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cube audio test</title>
+<style>
+  body { max-width: 34rem; margin: 12vh auto; padding: 1rem; font: 18px/1.5 system-ui; color: #eaf4ff; background: #101927; }
+  button { font: inherit; font-weight: 600; padding: .6rem 1.2rem; border: 0; border-radius: .4rem; background: #76ebca; color: #102532; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+</style>
+<h1>Cube audio test</h1>
+<p>Listen for a 440 Hz PSG square wave, a 440 Hz YM2612 sine wave, then both chips playing a fifth apart.</p>
+<button disabled>Play tones</button>
+<p role="status">Loading…</p>
+<script>
+  const play = document.querySelector('button');
+  const message = document.querySelector('[role=status]');
+  var Module = {
+    onRuntimeInitialized() {
+      play.disabled = false;
+      message.textContent = '';
+    },
+    toneFinished(error) {
+      play.disabled = false;
+      message.textContent = error ? 'Audio failed. Check your playback device.' : 'Finished';
+    }
+  };
+  play.onclick = () => {
+    play.disabled = true;
+    message.textContent = 'Playing…';
+    if (Module._StartDemo()) Module.toneFinished(1);
+  };
+</script>
+<script src="cube_tone.js"></script>
+</html>

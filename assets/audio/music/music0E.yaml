@@ -1,0 +1,95 @@
+name: "[0E] The Silence, the Darkness, and..."
+tempo: 181
+autofade: 0
+channels:
+  fm1:
+    - cmd: instrument
+      id: 0x35
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: D5
+      length: 48
+    - rest: true
+      length: 6
+    - cmd: end
+  fm2:
+    - cmd: instrument
+      id: 0x35
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: C#5
+      length: 48
+    - rest: true
+      length: 6
+    - cmd: end
+  fm3:
+    - cmd: instrument
+      id: 0x35
+    - cmd: volume
+      volume: 10
+    - cmd: key_off
+      release: 1
+      hold: false
+    - cmd: vibrato
+      id: 0x2c
+    - note: A#4
+      length: 48
+    - rest: true
+      length: 6
+    - cmd: end
+  fm4:
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 11
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: C#4
+      length: 48
+    - rest: true
+      length: 6
+    - cmd: end
+  fm5:
+    - cmd: instrument
+      id: 0xe
+    - cmd: volume
+      volume: 12
+    - cmd: key_off
+      release: 0
+      hold: false
+    - cmd: vibrato
+      id: 0x0
+    - note: D4
+      length: 48
+    - rest: true
+      length: 6
+    - cmd: end
+  dac:
+    - rest: true
+      length: 5
+    - sample: 12
+    - sample: 11
+    - sample: 10
+      length: 12
+    - cmd: end
+  psg1:
+    - cmd: end
+  psg2:
+    - cmd: end
+  psg3:
+    - cmd: end
+  psg_noise:
+    - cmd: end
