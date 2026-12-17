@@ -27,6 +27,8 @@ private:
 	const uint32_t m_fm_rate;
 	const double m_dc_weight;
 	uint32_t m_phase = 0;
+	uint64_t m_psg_phase = 0;
+	double m_psg_last = 0;
 	ymfm::ym2612::output_data m_previous{}, m_current{};
 	std::array<double, 2> m_dc{};
 };

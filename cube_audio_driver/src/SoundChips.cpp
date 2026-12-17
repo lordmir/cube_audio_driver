@@ -30,9 +30,13 @@ void SoundChips::Reset()
 	WriteYM2612(0, 0x2A, 0x80);
 	WriteYM2612(0, 0x2C, 0);
 	m_psg.clk = PSG_CLOCK;
-	m_psg.rate = m_rate;
-	SNG_set_quality(&m_psg, 1);
+	// Run the PSG one chip step (clock / 16) per SNG_calc, and average the steps that fall in each
+	// output sample (a box filter) instead of keeping only the last: point sampling folds a square
+	// wave's harmonics above the output's Nyquist frequency back into the audible band.
+	m_psg.rate = PSG_CLOCK / 16;
+	SNG_set_quality(&m_psg, 0);
 	SNG_reset(&m_psg);
+	m_psg_phase = 0;
 
 	// Start the DC filter at the YM2612's non-zero idle DAC output.
 	m_fm.generate(&m_current);
@@ -73,7 +77,13 @@ void SoundChips::Render(int16_t* output, std::size_t frames)
 			m_fm.generate(&m_current);
 		}
 		const double fraction = static_cast<double>(m_phase) / m_rate;
-		const int16_t psg = SNG_calc(&m_psg);
+		int32_t psg_sum = 0, steps = 0;
+		for (m_psg_phase += PSG_CLOCK; m_psg_phase >= 16ull * m_rate; m_psg_phase -= 16ull * m_rate, ++steps)
+		{
+			psg_sum += SNG_calc(&m_psg);
+		}
+		const double psg = steps ? static_cast<double>(psg_sum) / steps : m_psg_last;
+		m_psg_last = psg;
 		for (std::size_t side = 0; side < 2; ++side)
 		{
 			const double fm = m_previous.data[side] +

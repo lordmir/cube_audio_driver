@@ -124,6 +124,18 @@ int Cube_IsPlaying(const CubeDriver* driver)
 	return driver && driver->Playing();
 }
 
+int Cube_GetChannelEvent(const CubeDriver* driver, uint8_t channel, int offset, CubeChannelEvent* event)
+{
+	if (!driver || !event || channel >= 10) return 0;
+	Cube::ChannelEvent current;
+	if (!driver->GetChannelEvent(channel, offset, current)) return 0;
+	event->type = static_cast<CubeEventType>(current.op);
+	event->value = current.value;
+	event->length = current.length;
+	event->index = current.index;
+	return 1;
+}
+
 CubeResult Cube_Command(CubeDriver* driver, uint8_t command, uint8_t parameter)
 {
 	return driver ? driver->Command(command, parameter) : CUBE_INVALID_ARGUMENT;

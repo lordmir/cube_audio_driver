@@ -285,6 +285,9 @@ play a track on the default audio device with one of these commands.
 
 Most tracks loop. Press Ctrl+C to exit or supply a duration in seconds.
 Missing PCM banks leave the DAC silent. The player prints a warning for affected tracks.
+When output is a terminal, playback shows a live tracker with one column per
+channel; the highlighted row is the current event. Redirecting output disables
+the tracker display.
 
 ```sh
 ./build/linux/cube_player --play assets/audio/music/music00.yaml 30

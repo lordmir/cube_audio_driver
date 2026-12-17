@@ -20,13 +20,14 @@ public:
 	void Render(int16_t* output, size_t frames);
 	bool Playing() const;
 	bool UsesSamples(uint8_t id) const;
+	bool GetChannelEvent(int channel, int offset, ChannelEvent& event) const;
 	void SetFadeIn(uint8_t value) { m_fade_in = value; }
 
 private:
 	struct Channel
 	{
 		const Stream* stream = nullptr;
-		size_t pc = 0, a = 0, b = 0, loop = 0, effect_step = 0, env_step = 0;
+		size_t pc = 0, current = 0, a = 0, b = 0, loop = 0, effect_step = 0, env_step = 0;
 		int remaining = 0, duration = 1, repeats = 0;
 		int volume = 15, instrument = 0, envelope = 0, pan = 0xC0;
 		int key_off = 0, transpose = 0, detune = 0, vibrato = 0, delay = 0;

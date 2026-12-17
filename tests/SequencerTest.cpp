@@ -99,6 +99,34 @@ channels:
 	CHECK(Cube_Command(d, CUBE_SET_LEVEL, 15) == CUBE_OK);
 	CHECK(Cube_Command(d, CUBE_FADE_OUT, 0) == CUBE_OK);
 	CHECK(Cube_Render(d, split.data(), 48000) == CUBE_OK && !Cube_IsPlaying(d));
+	// Restarting a PSG effect while it sounds doesn't silence it until the effect's first tick
+	// (the Z80 driver writes nothing to the chip then): every stretch of the left channel just
+	// after the restart, a little over a period of the tone, still swings as the tone does (a
+	// muted channel decays towards silence through the DC filter instead).
+	const std::string blip = R"(type: 1
+tempo: 150
+channels:
+  psg1:
+    - {cmd: volume, envelope: 0, volume: 14}
+    - {note: A4, length: 40}
+)";
+	CHECK(load(d, 66, blip) == CUBE_OK);
+	CHECK(Cube_Command(d, CUBE_STOP, 0) == CUBE_OK);
+	CHECK(Cube_Command(d, 66, 0) == CUBE_OK);
+	CHECK(Cube_Render(d, split.data(), 4000) == CUBE_OK && Audible(split));
+	CHECK(Cube_Command(d, 66, 0) == CUBE_OK);
+	CHECK(Cube_Render(d, split.data(), 2048) == CUBE_OK);
+	for (int start = 0; start + 128 <= 2048; start += 128)
+	{
+		int low = 0, high = 0;
+		for (int frame = start; frame < start + 128; ++frame)
+		{
+			low = std::min<int>(low, split[2 * frame]);
+			high = std::max<int>(high, split[2 * frame]);
+		}
+		CHECK(high - low > 2500);
+	}
+	CHECK(Cube_Command(d, CUBE_STOP, 0) == CUBE_OK);
 	CHECK(load(d, 3, "autofade: 4\n" + psg) == CUBE_OK);
 	CHECK(Cube_Command(d, 3, 0) == CUBE_OK);
 	CHECK(Cube_Render(d, split.data(), 48000) == CUBE_OK && !Cube_IsPlaying(d));

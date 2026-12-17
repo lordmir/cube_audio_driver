@@ -68,6 +68,19 @@ bool Sequencer::Playing() const
 		std::any_of(m_overlay.begin(), m_overlay.end(), active);
 }
 
+bool Sequencer::GetChannelEvent(int channel, int offset, ChannelEvent& event) const
+{
+	if (channel < 0 || channel >= 10) return false;
+	const auto& ch = channel >= 3 && channel <= 5 && m_overlay[channel - 3].stream
+		? m_overlay[channel - 3] : m_channels[channel];
+	if (!ch.stream) return false;
+	const auto index = static_cast<int64_t>(ch.current) + offset;
+	if (index < 0 || static_cast<size_t>(index) >= ch.stream->size()) return false;
+	const auto& source = (*ch.stream)[static_cast<size_t>(index)];
+	event = {static_cast<int>(source.op), source.value, source.length, static_cast<size_t>(index)};
+	return true;
+}
+
 void Sequencer::SetTimer(int value)
 {
 	// YM2612 Timer B divides its input clock by 144 * 16. Keep the fractional
@@ -110,11 +123,10 @@ CubeResult Sequencer::Command(uint8_t command, uint8_t parameter)
 		const auto& stream = track.channels[i];
 		if (stream.empty() || stream.front().op == Op::End) continue;
 		auto& ch = track.type == 2 ? m_overlay[i - 3] : m_channels[i];
-		if (track.type != 0)
-		{
-			Release(ch, i, true);
-			if (i >= 6) chips.WritePSG(0x9F | ((i - 6) << 5));
-		}
+		// Key the FM channel off so the effect's first note retriggers its envelope. A PSG channel
+		// keeps sounding until the effect's first tick sets its level (InitChannelDataForSFX writes
+		// nothing to the chips): muting it here cut a restarted effect for up to a tick.
+		if (track.type != 0) Release(ch, i, i < 6);
 		ch = {};
 		ch.stream = &stream;
 	}
@@ -268,7 +280,11 @@ void Sequencer::Step(Channel& ch, int index, bool audible)
 	while (!ch.remaining)
 	{
 		Event event{Op::End};
-		if (--budget && ch.pc < ch.stream->size()) event = (*ch.stream)[ch.pc++];
+		if (--budget && ch.pc < ch.stream->size())
+		{
+			ch.current = ch.pc;
+			event = (*ch.stream)[ch.pc++];
+		}
 		const int value = event.value;
 		switch (event.op)
 		{
@@ -381,9 +397,11 @@ void Sequencer::Tick()
 			if (i == 2) chips.WriteYM2612(1, 0xB6, music.pan);
 			else
 			{
+				// The Z80 driver gives the music back its pan and instrument but doesn't key its
+				// note on again (sounddrv.asm, the end of a type 2 effect before
+				// YM2_Parse_LoadSilent): a held note stays silent until the music's next note.
 				WritePatch(music, i + 3);
 				WritePitch(music, i + 3);
-				if (music.keyed) chips.WriteYM2612(0, 0x28, 0xF0 | Key(i + 3));
 			}
 		}
 	}

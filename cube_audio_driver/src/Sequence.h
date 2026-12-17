@@ -26,6 +26,14 @@ struct Event
 
 using Stream = std::vector<Event>;
 
+struct ChannelEvent
+{
+	int op = 0;
+	int value = 0;
+	int length = -1;
+	size_t index = 0;
+};
+
 struct Track
 {
 	CubeTrackInfo info{};

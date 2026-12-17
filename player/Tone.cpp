@@ -12,8 +12,20 @@
 #include <array>
 #include <atomic>
 #include <climits>
+#include <cstdio>
+#include <iomanip>
 #include <iostream>
 #include <memory>
+#include <sstream>
+#include <string>
+
+#ifdef _WIN32
+#include <io.h>
+#define NOMINMAX
+#include <windows.h>
+#else
+#include <unistd.h>
+#endif
 
 namespace
 {
@@ -22,6 +34,12 @@ namespace
 	constexpr int FADE = RATE / 100;
 	constexpr int STAGE = RATE + RATE / 8;
 	constexpr int END = 3 * STAGE;
+	constexpr int TRACKER_INTERVAL = 100;
+	constexpr int TRACKER_ROWS = 3;
+	constexpr int TRACKER_WIDTH = 12;
+	constexpr std::array<const char*, 10> CHANNEL_NAMES = {
+		"FM1", "FM2", "FM3", "FM4", "FM5", "FM6/DAC", "PSG1", "PSG2", "PSG3", "PSG Noise"
+	};
 
 	void StartTone(CubeDriver* driver, int stage)
 	{
@@ -65,6 +83,8 @@ namespace
 		std::atomic<int> status{0};
 		std::atomic<bool> progressed{false};
 		uint64_t last_progress = 0;
+		uint64_t last_tracker = 0;
+		bool tracker_visible = false;
 		// Close the stream before destroying any state used by its callback.
 		std::unique_ptr<SDL_AudioStream, decltype(&SDL_DestroyAudioStream)> stream{nullptr, SDL_DestroyAudioStream};
 
@@ -138,8 +158,120 @@ namespace
 
 	std::unique_ptr<Playback> playback;
 
+	bool EnableTracker()
+	{
+#ifdef _WIN32
+		if (!_isatty(_fileno(stdout))) return false;
+		const HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
+		DWORD mode = 0;
+		if (output == INVALID_HANDLE_VALUE || !GetConsoleMode(output, &mode)) return false;
+		return SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+#else
+		return isatty(STDOUT_FILENO) != 0;
+#endif
+	}
+
+	std::string EventName(int channel, const CubeChannelEvent& event)
+	{
+		std::ostringstream text;
+		switch (event.type)
+		{
+		case CUBE_EVENT_NOTE:
+			if (channel == 5) text << "SMP " << std::hex << std::uppercase << std::setw(2) << std::setfill('0') << event.value + 1;
+			else if (channel == 9) text << "NOI " << event.value;
+			else
+			{
+				constexpr std::array<const char*, 12> note_names = {
+					"C-", "C#", "D-", "D#", "E-", "F-", "F#", "G-", "G#", "A-", "A#", "B-"
+				};
+				text << note_names[event.value % 12] << event.value / 12;
+			}
+			break;
+		case CUBE_EVENT_REST: text << "REST"; break;
+		case CUBE_EVENT_INSTRUMENT: text << "INS " << std::hex << std::uppercase << event.value; break;
+		case CUBE_EVENT_VOLUME: text << "VOL " << (event.value & 15); break;
+		case CUBE_EVENT_KEY_OFF: text << "OFF " << (event.value & 127); break;
+		case CUBE_EVENT_SLIDE: text << "SLIDE " << event.value; break;
+		case CUBE_EVENT_VIBRATO: text << "VIB " << std::hex << std::uppercase << event.value; break;
+		case CUBE_EVENT_PAN: text << "PAN " << std::hex << std::uppercase << event.value; break;
+		case CUBE_EVENT_TRANSPOSE: text << "TRANS " << std::hex << std::uppercase << event.value; break;
+		case CUBE_EVENT_MARKER_A: text << "MARK A"; break;
+		case CUBE_EVENT_MARKER_B: text << "MARK B"; break;
+		case CUBE_EVENT_PLAY_ONCE_A: text << "ONCE A"; break;
+		case CUBE_EVENT_PLAY_ONCE_B: text << "ONCE B"; break;
+		case CUBE_EVENT_MARKER: text << "MARK"; break;
+		case CUBE_EVENT_JUMP_A: text << "JUMP A"; break;
+		case CUBE_EVENT_JUMP_B: text << "JUMP B"; break;
+		case CUBE_EVENT_BEGIN_LOOP: text << "LOOP " << event.value; break;
+		case CUBE_EVENT_END_LOOP: text << "REPEAT"; break;
+		case CUBE_EVENT_END: text << "END"; break;
+		case CUBE_EVENT_CHAIN: text << "CHAIN " << event.value; break;
+		default: text << "?"; break;
+		}
+		if ((event.type == CUBE_EVENT_NOTE || event.type == CUBE_EVENT_REST) && event.length >= 0)
+		{
+			text << ':' << event.length;
+		}
+		return text.str();
+	}
+
+	void DrawGroup(std::ostringstream& screen, const char* title, int first, int last,
+		const std::array<std::array<CubeChannelEvent, TRACKER_ROWS * 2 + 1>, 10>& events,
+		const std::array<std::array<bool, TRACKER_ROWS * 2 + 1>, 10>& present)
+	{
+		screen << '\n' << title << '\n';
+		for (int channel = first; channel < last; ++channel)
+			screen << std::left << std::setw(TRACKER_WIDTH) << CHANNEL_NAMES[channel];
+		screen << '\n';
+		for (int row = 0; row < TRACKER_ROWS * 2 + 1; ++row)
+		{
+			for (int channel = first; channel < last; ++channel)
+			{
+				std::string cell;
+				if (present[channel][row])
+				{
+					std::ostringstream value;
+					value << std::uppercase << std::hex << std::setw(4) << std::setfill('0')
+						<< (events[channel][row].index & 0xFFFF) << ' ' << EventName(channel, events[channel][row]);
+					cell = value.str();
+					if (cell.size() > TRACKER_WIDTH) cell.resize(TRACKER_WIDTH);
+				}
+				else cell = " ";
+				if (row == TRACKER_ROWS && present[channel][row]) screen << "\033[7m";
+				screen << std::left << std::setw(TRACKER_WIDTH) << cell << "\033[0m";
+			}
+			screen << '\n';
+		}
+	}
+
+	void DrawTracker(Playback& state)
+	{
+		if (!state.track || !state.tracker_visible || SDL_GetTicks() - state.last_tracker < TRACKER_INTERVAL) return;
+		state.last_tracker = SDL_GetTicks();
+		std::array<std::array<CubeChannelEvent, TRACKER_ROWS * 2 + 1>, 10> events{};
+		std::array<std::array<bool, TRACKER_ROWS * 2 + 1>, 10> present{};
+		SDL_LockAudioStream(state.stream.get());
+		for (int channel = 0; channel < 10; ++channel)
+		{
+			for (int row = 0; row < TRACKER_ROWS * 2 + 1; ++row)
+			{
+				present[channel][row] = Cube_GetChannelEvent(state.track, channel, row - TRACKER_ROWS,
+					&events[channel][row]) != 0;
+			}
+		}
+		SDL_UnlockAudioStream(state.stream.get());
+
+		std::ostringstream screen;
+		screen << "\033[H\033[J" << "Cube Audio Tracker  |  Ctrl+C or close window to stop\n";
+		DrawGroup(screen, "YM2612", 0, 6, events, present);
+		DrawGroup(screen, "PSG", 6, 10, events, present);
+		screen << "\nCurrent event highlighted\n";
+		std::cout << screen.str() << std::flush;
+	}
+
 	int Finish(int result)
 	{
+		if (playback && playback->tracker_visible) std::cout << "\033[0m\n" << std::flush;
 		playback.reset();
 		SDL_Quit();
 		return result;
@@ -169,6 +301,7 @@ int PlayTrack(CubeDriver* driver, int seconds)
 	}
 	playback = std::make_unique<Playback>();
 	playback->track = driver;
+	playback->tracker_visible = driver && EnableTracker();
 	playback->limit = seconds ? seconds * RATE : INT_MAX;
 	if (!driver) playback->driver.reset(Cube_Create(RATE));
 	if (!driver && !playback->driver)
@@ -212,6 +345,7 @@ int PlayTrack(CubeDriver* driver, int seconds)
 			if (event.type == SDL_EVENT_QUIT) return Finish(0);
 		}
 		SDL_Delay(10);
+		DrawTracker(*playback);
 		result = Poll();
 	} while (result < 0);
 	return result;

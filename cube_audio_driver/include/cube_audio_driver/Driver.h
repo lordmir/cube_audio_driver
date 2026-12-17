@@ -50,6 +50,38 @@ typedef struct CubeTrackInfo
 	uint16_t autofade_frames;
 } CubeTrackInfo;
 
+typedef enum CubeEventType
+{
+	CUBE_EVENT_NOTE,
+	CUBE_EVENT_REST,
+	CUBE_EVENT_INSTRUMENT,
+	CUBE_EVENT_VOLUME,
+	CUBE_EVENT_KEY_OFF,
+	CUBE_EVENT_SLIDE,
+	CUBE_EVENT_VIBRATO,
+	CUBE_EVENT_PAN,
+	CUBE_EVENT_TRANSPOSE,
+	CUBE_EVENT_MARKER_A,
+	CUBE_EVENT_MARKER_B,
+	CUBE_EVENT_PLAY_ONCE_A,
+	CUBE_EVENT_PLAY_ONCE_B,
+	CUBE_EVENT_MARKER,
+	CUBE_EVENT_JUMP_A,
+	CUBE_EVENT_JUMP_B,
+	CUBE_EVENT_BEGIN_LOOP,
+	CUBE_EVENT_END_LOOP,
+	CUBE_EVENT_END,
+	CUBE_EVENT_CHAIN
+} CubeEventType;
+
+typedef struct CubeChannelEvent
+{
+	CubeEventType type;
+	int value;
+	int length;
+	size_t index;
+} CubeChannelEvent;
+
 // Accepts output rates from 8000 through 384000 Hz. Returns NULL on failure.
 CUBE_API CubeDriver* Cube_Create(uint32_t sample_rate);
 CUBE_API void Cube_Destroy(CubeDriver* driver);
@@ -67,6 +99,10 @@ CUBE_API CubeResult Cube_LoadSamples(CubeDriver* driver, const char* directory, 
 CUBE_API CubeResult Cube_SetFadeIn(CubeDriver* driver, uint8_t parameters);
 CUBE_API int Cube_UsesSamples(const CubeDriver* driver, uint8_t command);
 CUBE_API int Cube_IsPlaying(const CubeDriver* driver);
+// Read a channel event relative to its currently playing event. Serialize with
+// Cube_Render (or lock the host audio callback) while accessing a live driver.
+CUBE_API int Cube_GetChannelEvent(const CubeDriver* driver, uint8_t channel, int offset,
+	CubeChannelEvent* event);
 
 // Detect the YAML type and load music (type 0) at 0x01 or SFX (type 1 or 2) at 0x41.
 CUBE_API CubeResult Cube_LoadStandalone(CubeDriver* driver, const char* yaml,
