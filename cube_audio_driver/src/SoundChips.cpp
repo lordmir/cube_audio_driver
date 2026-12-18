@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#include <vector>
 
 namespace Cube {
 
@@ -24,6 +25,7 @@ SoundChips::SoundChips(uint32_t sample_rate)
 
 void SoundChips::Reset()
 {
+	m_released = m_held = 0;
 	m_fm.reset();
 	// ymfm resets the FM engine separately from the DAC registers.
 	WriteYM2612(0, 0x2B, 0);
@@ -38,8 +40,15 @@ void SoundChips::Reset()
 	SNG_reset(&m_psg);
 	m_psg_phase = 0;
 
-	// Start the DC filter at the YM2612's non-zero idle DAC output.
+	// Start the DC filter at the YM2612's non-zero idle DAC output. Measuring it clocks the chip a
+	// sample, which the hardware never does (and which would shift the envelope generator's phase
+	// for everything after): put the chip back as it was.
+	std::vector<uint8_t> state;
+	ymfm::ymfm_saved_state saving(state, true);
+	m_fm.save_restore(saving);
 	m_fm.generate(&m_current);
+	ymfm::ymfm_saved_state restoring(state, false);
+	m_fm.save_restore(restoring);
 	m_previous = m_current;
 	m_phase = 0;
 	for (std::size_t side = 0; side < 2; ++side)
@@ -50,6 +59,27 @@ void SoundChips::Reset()
 
 void SoundChips::WriteYM2612(uint8_t bank, uint8_t reg, uint8_t value)
 {
+	if (bank == 0 && reg == 0x28)
+	{
+		// The chip samples a channel's key once per output sample, so a key-off and key-on
+		// written between two samples would never restart the note. The Z80 driver writes the
+		// key-off of a note and the key-on of the next hundreds of T-states (several samples)
+		// apart (YM2_ParseData_Channel, then YM2_Parse_FreqLoDone): hold the key-on back until
+		// the chip has clocked the key-off.
+		const int key = value & 7;
+		const uint8_t bit = 1 << key;
+		if (!(value & 0xF0))
+		{
+			m_released |= bit;
+			m_held &= ~bit;
+		}
+		else if (m_released & bit)
+		{
+			m_held |= bit;
+			m_held_key_on[key] = value;
+			return;
+		}
+	}
 	m_fm.write(bank * 2, reg);
 	m_fm.write(bank * 2 + 1, value);
 }
@@ -75,6 +105,16 @@ void SoundChips::Render(int16_t* output, std::size_t frames)
 			m_phase -= m_rate;
 			m_previous = m_current;
 			m_fm.generate(&m_current);
+			m_released = 0;
+			for (int key = 0; m_held; ++key)
+			{
+				if (m_held & (1 << key))
+				{
+					m_held &= ~(1 << key);
+					m_fm.write(0, 0x28);
+					m_fm.write(1, m_held_key_on[key]);
+				}
+			}
 		}
 		const double fraction = static_cast<double>(m_phase) / m_rate;
 		int32_t psg_sum = 0, steps = 0;

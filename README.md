@@ -97,7 +97,7 @@ gcc -std=c11 -Icube_audio_driver/include preview.c -Lbuild/linux -lcube_audio_dr
 |---|---|
 | `Cube_Create(sample_rate)` | Returns an opaque `CubeDriver*` with independent chip and sequencer state. Accepts 8,000–384,000 Hz inclusive. Returns `NULL` for an invalid rate or creation failure. |
 | `Cube_Render(driver, output, frames)` | Advances time and fills the caller's buffer with interleaved, native-endian `int16_t` samples in left, right order. Returns a `CubeResult`. |
-| `Cube_IsPlaying(driver)` | Returns 1 while any music or SFX channel is active. Returns 0 for an idle or null driver. Direct register tones can sound while this returns 0. |
+| `Cube_IsPlaying(driver)` | Returns 1 while any music or SFX channel is active, while a DAC sample plays on after its channel ended, and while muted (`CUBE_MUTE`) music waits to resume. Returns 0 for an idle or null driver. Release tails and direct register tones can sound while this returns 0. |
 | `Cube_Destroy(driver)` | Releases the handle and all loaded assets. Passing `NULL` is safe. |
 
 **One frame is two samples, or four bytes.** For example, a 2,048-byte
@@ -129,9 +129,9 @@ containing [bank_mapping.yaml](assets/audio/bank_mapping.yaml). See the
 - Success stops playback and replaces all previous slots and banks.
   Loading alone does not start playback. Use `Cube_Command` to start a slot.
 
-For sample-by-sample comparisons, use the same loading and reset sequence.
-Directory loading resets the chips. Loading individual buffers into a new
-driver skips that extra reset, which can produce small differences in FM output.
+Directory loading resets the chips, as do the buffer loaders below while
+something plays. A reset changes nothing on a driver that hasn't played yet,
+so the same commands give the same output whichever way the assets were loaded.
 
 ### Load assets from memory
 
@@ -162,15 +162,19 @@ sequenced playback or replacing a slot still in use stops playback.
 `Cube_Command(driver, command, parameter)` returns a `CubeResult`.
 Both arguments after the handle are bytes. Pass zero for the parameter
 unless setting the level. Playback and fades progress as you render.
+As the original driver's Timer B does, the sequencer's tick clock runs from
+creation, before any command, at the tempo of the boot track (`0x20`, the
+silent track in the game; 200 without one) until a music command sets another.
+Effects keep the running tempo. A fade-out sent before any music still runs out.
 
 | Command | Constant | Effect |
 |---|---|---|
-| `0x01–0x40` | `CUBE_PLAY_FIRST_TRACK` + slot | Start music, replacing current playback. Add one to the zero-based music slot in the mapping. For example, slot `0x02` uses command `0x03`. |
-| `0x41–0x7A` | `CUBE_PLAY_FIRST_SFX` + effect index | Trigger an effect. SFX mapping keys are already command bytes. Type 1 replaces populated channels. Type 2 overlays FM4, FM5 and the DAC while music advances. |
-| `0xF0` | `CUBE_SET_LEVEL` | Set the current music level from the parameter's low nibble. 15 is full level. A new music start restores the configured fade-in level. |
-| `0xFD` | `CUBE_FADE_OUT` | Fade out over 12 steps of 19 sequencer ticks each, then stop. |
-| `0xFE` | `CUBE_STOP` | Stop playback and reset both chips. Loaded assets remain available. |
-| `0xFF` | `CUBE_MUTE` | Currently performs the same reset as stop. There is no paused position to resume. |
+| `0x01–0x40` | `CUBE_PLAY_FIRST_TRACK` + slot | Start music, replacing current music. A playing type 2 effect plays on and keeps its channels until it ends, but loses a DAC sample in progress and is panned centre, as in the original driver. As there, the new track's channels start with the instrument, key-off point, note length and vibrato the last track left them, and its first tick comes when the running tempo's next would have, unless that one falls due while the track loads (about 11 ms): its tick is lost, and the first comes a period later. Add one to the zero-based music slot in the mapping. For example, slot `0x02` uses command `0x03`. |
+| `0x41–0x7A` | `CUBE_PLAY_FIRST_SFX` + effect index | Trigger an effect. SFX mapping keys are already command bytes. Type 1 replaces populated channels. Type 2 overlays FM4, FM5 and the DAC while music advances, at its own volume whatever the music level and fade. |
+| `0xF0` | `CUBE_SET_LEVEL` | Set the current music level from the parameter's low nibble. 15 is full level. A new music start restores the configured fade-in level. As in the original driver, the change (and each fade-in step) reloads FM4 and FM5 at their volume unscaled, until their next volume command, and below level 15 the music's DAC channel starts no sample. |
+| `0xFD` | `CUBE_FADE_OUT` | Fade out the music over 12 steps of 19 sequencer ticks each, then stop it. A type 2 effect is not faded and plays on. |
+| `0xFE` | `CUBE_STOP` | Stop the music. A type 2 effect plays on, but the DAC sample in progress stops, as in the original driver (a sample that a tick asked for and that hasn't started yet, which can only be after a mute, still starts). Nothing resets the chips: release tails, pans and the DAC's last level stay as they were, and the tempo clock runs on, so the stopped track's autofade still runs out (its fade-out then ends in another stop). Loaded assets remain available. Also ends a mute. |
+| `0xFF` | `CUBE_MUTE` | Mute everything, effects included, and pause: nothing advances until the next command, which ends the mute (the instruments are reloaded, a tick that fell due meanwhile runs, and playback carries on) and then runs, as in the original driver. Any command ends it, even one the driver rejects, such as a missing slot. A second `CUBE_MUTE` only ends the mute. |
 
 For example, with the sample directory loaded, call
 `Cube_Command(driver, 0x01, 0)` to start music. After rendering some audio,
@@ -238,15 +242,52 @@ enable. Bank 1 addresses channels 4–6. Render up to the next event before
 issuing its writes. See [SoundChipsTest.cpp](tests/SoundChipsTest.cpp) for
 a complete FM patch and key-on sequence.
 
+No command resets the chips. `CUBE_STOP` and the end of a track key FM1–FM5
+off (reloading their sequenced instrument at volume 0 once instruments are
+loaded) and silence the PSG, but a direct FM6 tone or DAC level stays until
+you write over it.
+
 ## Emulation notes
 
 The sequencer uses the NTSC Timer B period, instrument carrier masks, PSG
 envelopes and pitch-effect tables. It supports inherited lengths, key-off,
 slides, vibrato, transpose, panning, PSG tempo changes, markers, one-shot
 sections, counted loops, chaining and automatic fades. Raw ROM address
-jumps have no YAML address map and are rejected. PCM timing approximates
-the Z80 delay loop without variable YM bus stalls. SFX restoration and
+jumps have no YAML address map and are rejected. SFX restoration and
 chip output have not been verified against a hardware recording.
+
+Against the game's own Z80 driver, run in an emulator on the same commands,
+the sequencer writes the same registers at the same ticks and at the same
+times, effects, fades, level changes, mutes and tempo changes included. These
+differences remain, by design:
+
+- **DAC streaming.** PCM timing approximates the Z80 delay loop (214 cycles a
+  byte at delay 1, against 216) and does not pause while a tick runs: the Z80
+  streams nothing for the 3,000 to 20,000 cycles a tick takes. A sample cut by
+  a later note or a stop therefore ends at a slightly different byte, and the
+  DAC holds a different last level until the next sample.
+- **`CUBE_SET_LEVEL` is atomic.** The level takes effect when the command
+  runs. The Z80 driver takes the level from a byte (`1FFDh`) the 68k writes
+  before the command, and its PSG channels read that byte on every tick, so a
+  tick between the two writes already plays at the new level on the PSG.
+  (Landstalker itself never sends `F0h`.)
+- **No song data on the DAC.** After `F0h`, and after a mute that `F0h`,
+  `FDh` or a second `FFh` ends with no tick due, the Z80 driver leaves its
+  bank window on the song data (`Update_YM_InstrumentsLevels` ends in
+  `LoadMusicBank`): a DAC sample in progress streams song bytes, a burst of
+  noise, until the next tick. The sequencer has no song bytes and plays the
+  sample on.
+- **Commands take no time.** A command runs between two ticks, at once. The
+  Z80 driver takes a command that comes during a tick after that tick, so a
+  stop then lets the sample that tick asked for start. Its commands also take
+  time, and two of them lose a tick that falls due meanwhile: a track start
+  (11 ms) and the end of a mute (10 ms to reload the instruments, then the tick
+  that fell due). The sequencer models both from their measured lengths, the
+  second with an estimate of that tick's length, so a tick falling due within
+  a millisecond or so of the cut-off can still be kept where the Z80 loses it,
+  or the other way round. Other commands only hold back a tick falling due
+  while they run, by up to 9 ms, rather than lose it (but for one that ends a
+  mute on the tick that ends a fade, which the sequencer doesn't model).
 
 ## Test data
 

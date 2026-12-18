@@ -31,6 +31,9 @@ private:
 	double m_psg_last = 0;
 	ymfm::ym2612::output_data m_previous{}, m_current{};
 	std::array<double, 2> m_dc{};
+	// FM keys written off since the last chip sample, and key-ons held until the next one
+	uint8_t m_released = 0, m_held = 0;
+	std::array<uint8_t, 8> m_held_key_on{};
 };
 
 }

@@ -198,16 +198,27 @@ Instruments ReadInstruments(std::string_view patches, std::string_view parameter
 			bank.effects[id].push_back(step.as<int8_t>());
 		}
 	}
+	for (int id = 0; id < 16; ++id)
+	{
+		bank.effect_bytes.start[id] = bank.effect_bytes.bytes.size();
+		for (int step : bank.effects[id]) bank.effect_bytes.bytes.push_back(uint8_t(step));
+		bank.effect_bytes.bytes.push_back(bank.loop[id] ? 0x80 : 0x81);
+	}
+	std::array<std::vector<uint8_t>, 16> raws;
 	for (const auto& entry : root["psg_instruments"])
 	{
-		auto& env = bank.envelopes[Index(entry.first, "t_PSG_INSTRUMENT_", 16)];
+		const int id = Index(entry.first, "t_PSG_INSTRUMENT_", 16);
+		auto& env = bank.envelopes[id];
+		auto& raw = raws[id];
 		if (entry.second["raw"])
 		{
-			bool release = false;
+			bool release = false, done = false;
 			for (int value : Table(entry.second["raw"], 255))
 			{
+				raw.push_back(uint8_t(value));
+				if (done) continue;
 				(release ? env.release : env.attack).push_back(value & 15);
-				if (release && (value & 128)) break;
+				if (release && (value & 128)) done = true;
 				if (value & 128) release = true;
 			}
 		}
@@ -215,7 +226,20 @@ Instruments ReadInstruments(std::string_view patches, std::string_view parameter
 		{
 			env.attack = Table(entry.second["attack"], 15);
 			env.release = Table(entry.second["release"], 15);
+			for (const auto* part : {&env.attack, &env.release})
+			{
+				for (size_t i = 0; i < part->size(); ++i)
+				{
+					raw.push_back(uint8_t((*part)[i] | (i + 1 == part->size() ? 128 : 0)));
+				}
+			}
 		}
+	}
+	// The envelopes lie one after the other, in order.
+	for (int id = 0; id < 16; ++id)
+	{
+		bank.envelope_bytes.start[id] = bank.envelope_bytes.bytes.size();
+		bank.envelope_bytes.bytes.insert(bank.envelope_bytes.bytes.end(), raws[id].begin(), raws[id].end());
 	}
 	return bank;
 }

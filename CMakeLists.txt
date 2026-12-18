@@ -95,6 +95,28 @@ if(CUBE_AUDIO_BUILD_TESTING)
     file(WRITE "${test_bank}/bank_mapping.yaml" "music_slots: {0: music00, 1: missing}\nsfx_slots: {0x41: effect}\n")
     file(WRITE "${test_bank}/effect.yaml" "type: 2\nchannels: {fm5: [{note: C4, length: 4}]}\n")
     add_test(NAME sequencer COMMAND sequencer_test "${audio_assets}" "${test_bank}")
+    add_executable(original_driver_test tests/OriginalDriverTest.cpp)
+    target_link_libraries(original_driver_test PRIVATE ${MODULE_NAME})
+    if(EMSCRIPTEN)
+        target_link_options(original_driver_test PRIVATE -sNODERAWFS=1)
+    endif()
+    add_test(NAME original_driver COMMAND original_driver_test "${audio_assets}")
+    # The sequencer's chip writes, recorded by a stand-in for SoundChips.cpp
+    add_executable(register_test tests/RegisterTest.cpp tests/RecordingChips.cpp
+        cube_audio_driver/src/Bank.cpp
+        cube_audio_driver/src/Sequence.cpp
+        cube_audio_driver/src/Sequencer.cpp
+        third_party/ymfm/ymfm_opn.cpp
+        third_party/ymfm/ymfm_adpcm.cpp
+        third_party/ymfm/ymfm_ssg.cpp)
+    target_compile_definitions(register_test PRIVATE CUBE_AUDIO_STATIC)
+    target_include_directories(register_test PRIVATE cube_audio_driver/src cube_audio_driver/include tests)
+    target_include_directories(register_test SYSTEM PRIVATE third_party/ymfm third_party/emu76489)
+    target_link_libraries(register_test PRIVATE yaml-cpp::yaml-cpp)
+    if(EMSCRIPTEN)
+        target_link_options(register_test PRIVATE -sNODERAWFS=1)
+    endif()
+    add_test(NAME register COMMAND register_test "${audio_assets}")
     if(CUBE_AUDIO_BUILD_PLAYER)
         if(NOT EMSCRIPTEN)
             add_test(NAME sfx_playback COMMAND cube_player --play "${audio_assets}/sfx/sfx01.yaml")

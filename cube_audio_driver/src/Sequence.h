@@ -46,6 +46,17 @@ struct Envelope
 	std::vector<int> attack, release;
 };
 
+// Sixteen tables of bytes laid out one after the other, as the Z80 driver reads them: the pitch
+// effects (t_PITCH_EFFECT_0-15, each step a signed frequency change, ended by 80h to start again or
+// 81h to stay) and the PSG envelopes (t_PSG_INSTRUMENT_0-15, each step an amplitude, bit 7 marking
+// the step the envelope holds at), instrument_params.asm. A channel keeps its step when its table
+// changes, so a step can run past its own table into the next.
+struct ByteTables
+{
+	std::vector<uint8_t> bytes;
+	std::array<size_t, 16> start{};
+};
+
 struct Patch
 {
 	std::array<uint8_t, 28> data{};
@@ -57,6 +68,7 @@ struct Instruments
 {
 	std::array<Patch, 256> patches{};
 	std::array<Envelope, 16> envelopes;
+	ByteTables effect_bytes, envelope_bytes;
 	std::array<std::vector<int>, 16> effects;
 	std::array<bool, 16> loop{};
 	std::vector<int> levels, carriers, fm, psg;

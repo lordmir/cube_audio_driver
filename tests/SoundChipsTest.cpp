@@ -1,6 +1,8 @@
 #include <cube_audio_driver/Driver.h>
 
 #include <algorithm>
+#include <cmath>
+#include <cstdlib>
 #include <iostream>
 #include <memory>
 #include <vector>
@@ -21,6 +23,7 @@ namespace
 			write(0x30 + offset, 1);
 			write(0x40 + offset, offset == 12 ? 0 : 127);
 			write(0x50 + offset, 31);
+			write(0x80 + offset, 15);  // RR 15: a key-off silences the channel at once
 		}
 		write(0xB0, 7);
 		write(0xB4, bank ? 0x40 : 0x80);
@@ -67,6 +70,9 @@ int main()
 		std::vector<int16_t> samples(frames * 2);
 		auto render = [&] { return Cube_Render(d, samples.data(), frames) == CUBE_OK; };
 		auto silent = [&] { return std::all_of(samples.begin(), samples.end(), [](auto s) { return s == 0; }); };
+		// Like the Z80 driver's, a stop keys the FM channels off and silences the PSG but resets
+		// nothing; the output's DC filter then settles to silence.
+		auto stopped = [&] { return Cube_Command(d, CUBE_STOP, 0) == CUBE_OK && render() && render() && render() && silent(); };
 
 		StartPSG(d);
 		CHECK(render());
@@ -75,8 +81,7 @@ int main()
 		{
 			CHECK(samples[i] == samples[i + 1]);
 		}
-		CHECK(Cube_Command(d, CUBE_STOP, 0) == CUBE_OK);
-		CHECK(render() && silent());
+		CHECK(stopped());
 		for (int bank : {0, 1})
 		{
 			StartFM(d, bank);
@@ -86,15 +91,15 @@ int main()
 			{
 				CHECK(samples[i] == 0);
 			}
-			CHECK(Cube_Command(d, CUBE_MUTE, 0) == CUBE_OK);
-			CHECK(render() && silent());
+			CHECK(stopped());
 		}
 
 		Cube_WriteYM2612(d, 0, 0x2B, 0x80);
 		Cube_WriteYM2612(d, 0, 0x2A, 0xFF);
 		CHECK(render() && *std::max_element(samples.begin(), samples.end()) > 1000);
-		Cube_Command(d, CUBE_STOP, 0);
-		CHECK(render() && silent());
+		// A stop leaves the DAC at its value, as the Z80 driver does; 80h is its silence.
+		Cube_WriteYM2612(d, 0, 0x2A, 0x80);
+		CHECK(stopped());
 		for (auto byte : {0xE0, 0x04, 0xFF, 0x00})
 		{
 			Cube_WritePSG(d, byte);
@@ -113,6 +118,45 @@ int main()
 		Cube_Render(split.get(), samples.data(), 137);
 		Cube_Render(split.get(), samples.data() + 274, frames - 137);
 		CHECK(samples == reference);
+
+		// A key-off and key-on written between two chip samples (as the sequencer does when a note
+		// with release point 0 follows another) restarts the envelope, as on hardware, where the
+		// Z80 driver's two writes are several samples apart. A decaying note comes back to full
+		// level instead of carrying on its decay (the warp pad sound, sfx 4D).
+		Driver retrigger(Cube_Create(rate), Cube_Destroy);
+		auto* r = retrigger.get();
+		auto write = [&](uint8_t reg, uint8_t value) { Cube_WriteYM2612(r, 0, reg, value); };
+		for (int offset = 0; offset < 16; offset += 4)
+		{
+			write(0x30 + offset, 1);
+			write(0x40 + offset, offset == 12 ? 0 : 127);
+			write(0x50 + offset, 31);   // AR 31: the attack is instant
+			write(0x60 + offset, 18);   // D1R 18 down to SL 15: the note decays to silence
+			write(0x80 + offset, 0xFF);
+		}
+		write(0xB0, 7);
+		write(0xB4, 0xC0);
+		write(0xA4, 0x24);
+		write(0xA0, 0x3B);
+		write(0x28, 0xF0);
+		const std::size_t window = rate / 100;
+		auto peak = [&]
+		{
+			int high = 0;
+			for (std::size_t i = 0; i < 2 * window; ++i) high = std::max(high, std::abs(int(samples[i])));
+			return high;
+		};
+		CHECK(Cube_Render(r, samples.data(), window) == CUBE_OK);
+		const int attack = peak();
+		for (int i = 0; i < 10; ++i) CHECK(Cube_Render(r, samples.data(), window) == CUBE_OK);
+		const int decayed = peak();
+		write(0x28, 0x00);
+		write(0x28, 0xF0);
+		CHECK(Cube_Render(r, samples.data(), window) == CUBE_OK);
+		const int restarted = peak();
+		std::cerr << rate << ": attack " << attack << " decayed " << decayed << " restarted " << restarted << '\n';
+		CHECK(decayed * 4 < attack);
+		CHECK(restarted * 4 > attack * 3);
 	}
 	return 0;
 }

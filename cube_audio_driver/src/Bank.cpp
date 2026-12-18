@@ -66,6 +66,7 @@ void Sequencer::LoadDirectory(const char* directory)
 	m_tracks = std::move(tracks);
 	m_bank = std::move(bank);
 	m_samples = std::move(samples);
+	Boot();
 }
 
 }
