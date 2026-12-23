@@ -1,5 +1,5 @@
-#ifndef CUBE_SOUND_CHIPS_H
-#define CUBE_SOUND_CHIPS_H
+#ifndef _CUBE_SOUND_CHIPS_H_
+#define _CUBE_SOUND_CHIPS_H_
 
 #include <emu76489.h>
 #include <ymfm_opn.h>
@@ -38,4 +38,4 @@ private:
 
 }
 
-#endif
+#endif // _CUBE_SOUND_CHIPS_H_

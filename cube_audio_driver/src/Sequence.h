@@ -1,5 +1,5 @@
-#ifndef CUBE_SEQUENCE_H
-#define CUBE_SEQUENCE_H
+#ifndef _CUBE_SEQUENCE_H_
+#define _CUBE_SEQUENCE_H_
 
 #include <cube_audio_driver/Driver.h>
 #include <array>
@@ -86,4 +86,4 @@ Instruments ReadInstruments(std::string_view patches, std::string_view parameter
 Samples ReadSamples(std::string_view text, std::string_view bank0, std::string_view bank1);
 
 }
-#endif
+#endif // _CUBE_SEQUENCE_H_

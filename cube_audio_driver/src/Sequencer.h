@@ -1,5 +1,5 @@
-#ifndef CUBE_SEQUENCER_H
-#define CUBE_SEQUENCER_H
+#ifndef _CUBE_SEQUENCER_H_
+#define _CUBE_SEQUENCER_H_
 
 #include "Sequence.h"
 #include "SoundChips.h"
@@ -110,4 +110,4 @@ private:
 };
 
 }
-#endif
+#endif // _CUBE_SEQUENCER_H_

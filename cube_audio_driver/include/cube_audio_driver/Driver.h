@@ -1,5 +1,5 @@
-#ifndef CUBE_AUDIO_DRIVER_H
-#define CUBE_AUDIO_DRIVER_H
+#ifndef _CUBE_DRIVER_H_
+#define _CUBE_DRIVER_H_
 
 #include <stddef.h>
 #include <stdint.h>
@@ -123,4 +123,4 @@ CUBE_API CubeResult Cube_Render(CubeDriver* driver, int16_t* output, size_t fram
 #ifdef __cplusplus
 }
 #endif
-#endif
+#endif // _CUBE_DRIVER_H_

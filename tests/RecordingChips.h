@@ -1,5 +1,5 @@
-#ifndef CUBE_RECORDING_CHIPS_H
-#define CUBE_RECORDING_CHIPS_H
+#ifndef _CUBE_RECORDING_CHIPS_H_
+#define _CUBE_RECORDING_CHIPS_H_
 
 #include <cstdint>
 #include <vector>
@@ -18,4 +18,4 @@ extern std::vector<Write> writes;
 
 }
 
-#endif
+#endif // _CUBE_RECORDING_CHIPS_H_
